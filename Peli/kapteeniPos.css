@@ -31,5 +31,13 @@ body {
 }
 
 #colorButtons {
+  display: flex;
+  flex-wrap: wrap;
+  grid-gap: 1em;
+  width: 80%;
+}
 
+.gameButton {
+    width: 20em;
+    height: 5rem;
 }
