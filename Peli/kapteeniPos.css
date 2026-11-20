@@ -2,11 +2,12 @@ h1 {
     font-size: 100px;
 }
 
-#gameBody {
+body {
     background-image: url("img/pilvikuva.png");
     background-repeat: no-repeat;
     background-size: cover;
 }
+
 
 #gameMain {
     display: flex;
@@ -15,13 +16,14 @@ h1 {
     margin-left: 10rem;
     margin-right: 10rem;
     background-color: gainsboro;
+    min-height: 50rem;
     height: 100%;
 }
 
 #colorChangingBox {
     display: block;
     width: 65%;
-    height: 25rem;
+    height: 20rem;
     background-color: white;
     margin: 2rem;
 }
