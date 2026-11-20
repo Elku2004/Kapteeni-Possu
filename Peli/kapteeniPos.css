@@ -3,7 +3,9 @@ h1 {
 }
 
 #gameBody {
-    background-color: cornflowerblue;
+    background-image: url("img/pilvikuva.png");
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
 #gameMain {
