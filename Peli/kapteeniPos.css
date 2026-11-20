@@ -43,6 +43,20 @@ body {
     width: 15vw;
 }
 
+div#peliohje {
+    text-align:center;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+div#peliohje p {
+    font-size: 16px;
+}
+
+div#peliohje h1 {
+    font-size: 35px;
+}
+
 #score {
     font-size: 50px;
 }
