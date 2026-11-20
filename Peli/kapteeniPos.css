@@ -3,9 +3,22 @@ h1 {
 }
 
 #gameBody {
+    background-color: cornflowerblue;
+}
+
+#gameMain {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-left: 10rem;
     margin-right: 10rem;
+    background-color: gainsboro;
+}
+
+#colorChangingBox {
+    display: block;
+    width: 65%;
+    height: 25rem;
+    background-color: white;
+    margin: 2rem;
 }
