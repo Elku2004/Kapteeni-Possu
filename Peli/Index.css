@@ -1,0 +1,22 @@
+.burgerlist {
+display: none;
+position: absolute;
+
+}
+.burgerinput:hover ~ .burgerlist {
+    display: block;
+    font-style: normal;
+}
+.burgerinput:checked ~ .burgerlist {
+    display: block;
+    font-style: normal;
+}
+.burgerlabel {
+    cursor: pointer;
+    display: inline-block;
+    font-size:  24px;
+}
+
+#burgertoggle {
+    display: none;
+}

@@ -4,11 +4,11 @@
     <title>Kapteeni-Possu webgame</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="kapteeniPos.css"> 
+    <link rel="stylesheet" href="Index.css"> 
     <link rel="icon" href="Index.css"> 
     <script src="kapteeniPos.js" defer></script> 
 </head>
-<body>
+<body background="">
 <header>
 <h1>Kapteeni-Possu</h1>
 <nav class="navigointi">
@@ -17,7 +17,17 @@
 <a class="navigointi"href="leaderboard.html"><button>leaderboard</button></a>
 <a class="navigointi"href="settings.html"><button>settings</button></a>
 </nav>
-<div id="vari-tv"></div>
+<nav class="nav">
+    <input type="checkbox" id="burgertoggle" class="burgerinput">
+    <label for="burgertoggle" class="burerlabel">☰</label>
+    <ul class="burgerlist">
+        <li><a href="game.html">game</a></li>
+        <li><a href="about.html">about</a></li>
+        <li><a href="leaderboard.html">leaderboard</a></li>
+        <li><a href="settings.html">settings</a></li>
+    </ul>
+</nav>
+
 
 </header>
 </body>
