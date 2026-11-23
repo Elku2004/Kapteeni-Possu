@@ -1,7 +1,7 @@
 // palauttaa NodeList
 const keys = document.querySelectorAll(".keybindings button");
 
-const keybindingList = lataa();
+let keybindingList = lataa();
 
 keys.forEach(function(button, i){
   // vaihdetaan button-näppäimet
@@ -33,5 +33,13 @@ keys.forEach(function (button, i){
       }
       window.removeEventListener("keydown", handleKeydown); 
     }
+  });
+});
+
+document.querySelector(".reset").addEventListener("click", function(){
+  keybindingList = nollaa();
+  // vaihdetaan merkit html:n buttoneihin
+  keys.forEach(function(button, i){
+    button.textContent = keybindingList[i];
   });
 });
