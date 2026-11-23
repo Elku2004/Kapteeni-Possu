@@ -1,45 +1,47 @@
-// palauttaa NodeList
+// quearySelectorAll palauttaa NodeList
 const keys = document.querySelectorAll(".keybindings button");
+// lataa-funktio palauttaa listan kuudesta näppäimestä 
+let nappaimet = lataa();
 
-let keybindingList = lataa();
 
+// asetetaan näppäinten merkit html:n buttoneihin
 keys.forEach(function(button, i){
-  // vaihdetaan button-näppäimet
-  button.textContent = keybindingList[i];
+  button.textContent = nappaimet[i];
 });
 
 // iteraatio NodeListin läpi
 keys.forEach(function (button, i){
   button.addEventListener("click", function(){
     
-    // otetaan talteen vanha painike
+    // otetaan talteen vanha merkki
     const vanha = button.textContent;
     // prompt
     button.textContent = "press a key";
-    window.addEventListener("keydown", handleKeydown);
+    window.addEventListener("keydown", painallus);
 
-    function handleKeydown(event){
+    function painallus(event){
 
-      // estä saman napin laittaminen
-      if (keybindingList.includes(event.key)){
+      // jos näppäin on jo käytössä > älä tallenna
+      if (nappaimet.includes(event.key)){
         window.alert("already in use");
         button.textContent = vanha;
       } 
-      else {
+      else{ 
         button.textContent = event.key;
-        // päivitetään keybindingList
-        keybindingList[i] = event.key;
-        tallenna(keybindingList);
+        nappaimet[i] = event.key; 
+        tallenna(nappaimet); // localStorage-tallennus
       }
-      window.removeEventListener("keydown", handleKeydown); 
+      window.removeEventListener("keydown", handleKeydown);
     }
   });
 });
 
 document.querySelector(".reset").addEventListener("click", function(){
-  keybindingList = nollaa();
+  
+  nappaimet = nollaa(); // poistaa localStorage -talletuksen, palauttaa oletusnäppäimet
+
   // vaihdetaan merkit html:n buttoneihin
   keys.forEach(function(button, i){
-    button.textContent = keybindingList[i];
+    button.textContent = nappaimet[i];
   });
 });
