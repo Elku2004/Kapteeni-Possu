@@ -32,11 +32,8 @@ function sleep(ms) {
 
 
 async function startGame () {
-    let num = 0;
-    let raja = 4;
-    const numbers = []; 
-    const playerNumbers = [];   
     colorScreen.style.backgroundColor = 'black'
+    raja += kierros
     //Vaihtaa väriä raja-muuttujan arvon mukaan, jotta määrä voi kasvaa kierrosten noustessa
     for (let i = 1; i <= raja; i++) {
         num = randomNumero();
@@ -57,53 +54,106 @@ const gameButtonFive = document.getElementById("gameButtonFive")
 const gameButtonSix = document.getElementById("gameButtonSix")
 
 addEventListener("keydown", (e) => {
-    console.log(e.key)
     switch (e.key) {
         case "q":
             gameButtonOne.style.backgroundColor = 'black'
+            colorScreen.style.backgroundColor = 'red'
+            playerNumbers.push(1)
             break;
         case "w":
             gameButtonTwo.style.backgroundColor = 'black'
+            colorScreen.style.backgroundColor = 'orange'
+            playerNumbers.push(2)
             break;
         case "e":
             gameButtonThree.style.backgroundColor = 'black'
+            colorScreen.style.backgroundColor = 'yellow'
+            playerNumbers.push(3)
             break;
         case "r":
             gameButtonFour.style.backgroundColor = 'black'
+            colorScreen.style.backgroundColor = 'green'
+            playerNumbers.push(4)
             break;
         case "t":
             gameButtonFive.style.backgroundColor = 'black'
+            colorScreen.style.backgroundColor = 'blue'
+            playerNumbers.push(5)
             break;
         case "y":
             gameButtonSix.style.backgroundColor = 'black'
+            colorScreen.style.backgroundColor = 'purple'
+            playerNumbers.push(6)
             break;
     }
 })
 
 addEventListener("keyup", (e) => {
-    console.log(e.key)
     switch (e.key) {
         case "q":
-            gameButtonOne.style.backgroundColor = 'gray'
+            gameButtonOne.style.backgroundColor = ''
+            colorScreen.style.backgroundColor = 'black'
+            if (numbers[varikierros] === 1) {
+                varikierros += 1
+            } else {
+                alert("Hävisit")
+            }
             break;
         case "w":
-            gameButtonTwo.style.backgroundColor = 'gray'
+            gameButtonTwo.style.backgroundColor = ''
+            colorScreen.style.backgroundColor = 'black'
+            if (numbers[varikierros] === 2) {
+                varikierros += 1
+            } else {
+                alert("Hävisit")
+            }
             break;
         case "e":
-            gameButtonThree.style.backgroundColor = 'gray'
+            gameButtonThree.style.backgroundColor = ''
+            colorScreen.style.backgroundColor = 'black'
+            if (numbers[varikierros] === 3) {
+                varikierros += 1
+            } else {
+                alert("Hävisit")
+            }
             break;
         case "r":
-            gameButtonFour.style.backgroundColor = 'gray'
+            gameButtonFour.style.backgroundColor = ''
+            colorScreen.style.backgroundColor = 'black'
+            if (numbers[varikierros] === 4) {
+                varikierros += 1
+            } else {
+                alert("Hävisit")
+            }
             break;
         case "t":
-            gameButtonFive.style.backgroundColor = 'gray'
+            gameButtonFive.style.backgroundColor = ''
+            colorScreen.style.backgroundColor = 'black'
+            if (numbers[varikierros] === 5) {
+                varikierros += 1
+            } else {
+                alert("Hävisit")
+            }
             break;
         case "y":
-            gameButtonSix.style.backgroundColor = 'gray'
+            gameButtonSix.style.backgroundColor = ''
+            colorScreen.style.backgroundColor = 'black'
+            if (numbers[varikierros] === 6) {
+                varikierros += 1
+            } else {
+                alert("Hävisit")
+            }
             break;
     }
 })
 
 const colorScreen = document.getElementById("colorChangingBox");
+let num = 0;
+let kierros = 1;
+let varikierros = 0;
+let raja = 3;
+const numbers = []; 
+const playerNumbers = [];
 
 startGame();
+

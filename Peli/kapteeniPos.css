@@ -48,6 +48,31 @@ body {
     background-color: gray;
 }
 
+#gameButtonOne{
+    background-color: red;
+}
+
+#gameButtonTwo{
+    background-color: orange;
+}
+
+#gameButtonThree{
+    background-color: yellow;
+}
+
+#gameButtonFour{
+    background-color: green;
+}
+
+#gameButtonFive{
+    background-color: blue;
+}
+
+#gameButtonSix{
+    background-color: purple;
+}
+
+
 div#peliohje {
     text-align:center;
     margin-left: 5%;
