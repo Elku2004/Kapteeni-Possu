@@ -26,26 +26,27 @@ function naytaVari(num) {
     }
 }
 
-function startGame () {
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+
+async function startGame () {
     const playerNumbers = [];
-    let number = 0;
+    let num = 0;
     let x = 1;
-    let raja = 4;    
+    let raja = 4;
+    const numbers = [];    
     colorScreen.style.backgroundColor = 'black'
-    let numbers = setInterval(function(){
-        console.log(`kierros ${x}`)
-        number = randomNumero();
-        naytaVari(number);
-        numbers.push(number);
-        console.log(numbers);
-        if (x == raja) {
-            clearInterval(montaKertaa);
-            return numbers
-        }
-        x += 1
-        }, 500)
+    for (let i = 1; i <= raja; i++) {
+        num = randomNumero();
+        naytaVari(num);
+        numbers.push(num);
+        await sleep(500)
     }
-    console.log(numbers);
+    console.log(numbers)
+    }
+
 const colorScreen = document.getElementById("colorChangingBox");
 
 startGame();
