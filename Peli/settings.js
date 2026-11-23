@@ -16,22 +16,24 @@ keys.forEach(function (button, i){
     // otetaan talteen vanha merkki
     const vanha = button.textContent;
     // prompt
-    button.textContent = "press a key";
+    button.textContent = "Paina näppäintä";
     window.addEventListener("keydown", painallus);
 
     function painallus(event){
 
       // jos näppäin on jo käytössä > älä tallenna
       if (nappaimet.includes(event.key)){
-        window.alert("already in use");
-        button.textContent = vanha;
+        button.textContent = "Näppäin on jos käytössä";
+        setTimeout(function(){
+          button.textContent = vanha;
+        }, 2000);
       } 
       else{ 
         button.textContent = event.key;
         nappaimet[i] = event.key; 
         tallenna(nappaimet); // localStorage-tallennus
       }
-      window.removeEventListener("keydown", handleKeydown);
+      window.removeEventListener("keydown", painallus);
     }
   });
 });
