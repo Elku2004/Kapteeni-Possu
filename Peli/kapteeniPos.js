@@ -56,25 +56,27 @@ const gameButtonFour = document.getElementById("gameButtonFour")
 const gameButtonFive = document.getElementById("gameButtonFive")
 const gameButtonSix = document.getElementById("gameButtonSix")
 
+const keybindings = lataa();
+
 addEventListener("keydown", (e) => {
     console.log(e.key)
     switch (e.key) {
-        case "q":
+        case keybindings[0]:
             gameButtonOne.style.backgroundColor = 'black'
             break;
-        case "w":
+        case keybindings[1]:
             gameButtonTwo.style.backgroundColor = 'black'
             break;
-        case "e":
+        case keybindings[2]:
             gameButtonThree.style.backgroundColor = 'black'
             break;
-        case "r":
+        case keybindings[3]:
             gameButtonFour.style.backgroundColor = 'black'
             break;
-        case "t":
+        case keybindings[4]:
             gameButtonFive.style.backgroundColor = 'black'
             break;
-        case "y":
+        case keybindings[5]:
             gameButtonSix.style.backgroundColor = 'black'
             break;
     }
@@ -83,22 +85,22 @@ addEventListener("keydown", (e) => {
 addEventListener("keyup", (e) => {
     console.log(e.key)
     switch (e.key) {
-        case "q":
+        case keybindings[0]:
             gameButtonOne.style.backgroundColor = 'gray'
             break;
-        case "w":
+        case keybindings[1]:
             gameButtonTwo.style.backgroundColor = 'gray'
             break;
-        case "e":
+        case keybindings[2]:
             gameButtonThree.style.backgroundColor = 'gray'
             break;
-        case "r":
+        case keybindings[3]:
             gameButtonFour.style.backgroundColor = 'gray'
             break;
-        case "t":
+        case keybindings[4]:
             gameButtonFive.style.backgroundColor = 'gray'
             break;
-        case "y":
+        case keybindings[5]:
             gameButtonSix.style.backgroundColor = 'gray'
             break;
     }
