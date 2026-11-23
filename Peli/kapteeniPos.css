@@ -28,6 +28,9 @@ body {
     height: 20rem;
     background-color: white;
     margin: 2rem;
+    border: 1rem;
+    border: solid;
+    border-color: black;
 }
 
 #colorButtons {
