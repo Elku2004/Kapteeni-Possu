@@ -53,34 +53,36 @@ const gameButtonFour = document.getElementById("gameButtonFour")
 const gameButtonFive = document.getElementById("gameButtonFive")
 const gameButtonSix = document.getElementById("gameButtonSix")
 
+const keybindings = lataa();
+
 addEventListener("keydown", (e) => {
     switch (e.key) {
-        case "q":
+        case keybindings[0]:
             gameButtonOne.style.backgroundColor = 'black'
             colorScreen.style.backgroundColor = 'red'
             playerNumbers.push(1)
             break;
-        case "w":
+        case keybindings[1]:
             gameButtonTwo.style.backgroundColor = 'black'
             colorScreen.style.backgroundColor = 'orange'
             playerNumbers.push(2)
             break;
-        case "e":
+        case keybindings[2]:
             gameButtonThree.style.backgroundColor = 'black'
             colorScreen.style.backgroundColor = 'yellow'
             playerNumbers.push(3)
             break;
-        case "r":
+        case keybindings[3]:
             gameButtonFour.style.backgroundColor = 'black'
             colorScreen.style.backgroundColor = 'green'
             playerNumbers.push(4)
             break;
-        case "t":
+        case keybindings[4]:
             gameButtonFive.style.backgroundColor = 'black'
             colorScreen.style.backgroundColor = 'blue'
             playerNumbers.push(5)
             break;
-        case "y":
+        case keybindings[5]:
             gameButtonSix.style.backgroundColor = 'black'
             colorScreen.style.backgroundColor = 'purple'
             playerNumbers.push(6)
@@ -90,7 +92,7 @@ addEventListener("keydown", (e) => {
 
 addEventListener("keyup", (e) => {
     switch (e.key) {
-        case "q":
+        case keybindings[0]:
             gameButtonOne.style.backgroundColor = ''
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 1) {
@@ -99,7 +101,7 @@ addEventListener("keyup", (e) => {
                 alert("Hävisit")
             }
             break;
-        case "w":
+        case keybindings[1]:
             gameButtonTwo.style.backgroundColor = ''
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 2) {
@@ -108,7 +110,7 @@ addEventListener("keyup", (e) => {
                 alert("Hävisit")
             }
             break;
-        case "e":
+        case keybindings[2]:
             gameButtonThree.style.backgroundColor = ''
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 3) {
@@ -117,7 +119,7 @@ addEventListener("keyup", (e) => {
                 alert("Hävisit")
             }
             break;
-        case "r":
+        case keybindings[3]:
             gameButtonFour.style.backgroundColor = ''
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 4) {
@@ -126,7 +128,7 @@ addEventListener("keyup", (e) => {
                 alert("Hävisit")
             }
             break;
-        case "t":
+        case keybindings[4]:
             gameButtonFive.style.backgroundColor = ''
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 5) {
@@ -135,7 +137,7 @@ addEventListener("keyup", (e) => {
                 alert("Hävisit")
             }
             break;
-        case "y":
+        case keybindings[5]:
             gameButtonSix.style.backgroundColor = ''
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 6) {
@@ -143,7 +145,6 @@ addEventListener("keyup", (e) => {
             } else {
                 alert("Hävisit")
             }
-            break;
     }
 })
 

@@ -1,37 +1,49 @@
-// palauttaa NodeList
+// quearySelectorAll palauttaa NodeList
 const keys = document.querySelectorAll(".keybindings button");
+// lataa-funktio palauttaa listan kuudesta näppäimestä 
+let nappaimet = lataa();
 
-const keybindingList = []
 
-keys.forEach(function(button){
-  // lisätään painikkeet listaan
-  keybindingList.push(button.textContent);
+// asetetaan näppäinten merkit html:n buttoneihin
+keys.forEach(function(button, i){
+  button.textContent = nappaimet[i];
 });
 
 // iteraatio NodeListin läpi
-keys.forEach(function (button){
+keys.forEach(function (button, i){
   button.addEventListener("click", function(){
     
-    // otetaan talteen vanha painike
+    // otetaan talteen vanha merkki
     const vanha = button.textContent;
     // prompt
-    button.textContent = "press a key";
-    window.addEventListener("keydown", handleKeydown);
+    button.textContent = "Paina näppäintä";
+    window.addEventListener("keydown", painallus);
 
-    function handleKeydown(event){
+    function painallus(event){
 
-      // estä saman napin laittaminen
-      if (keybindingList.includes(event.key)){
-        window.alert("already in use");
-        button.textContent = vanha;
+      // jos näppäin on jo käytössä > älä tallenna
+      if (nappaimet.includes(event.key)){
+        button.textContent = "Näppäin on jos käytössä";
+        setTimeout(function(){
+          button.textContent = vanha;
+        }, 2000);
       } 
-      else {
+      else{ 
         button.textContent = event.key;
-        // päivitetään keybindingList
-        const i = keybindingList.indexOf(vanha);
-        keybindingList[i] = event.key
+        nappaimet[i] = event.key; 
+        tallenna(nappaimet); // localStorage-tallennus
       }
-      window.removeEventListener("keydown", handleKeydown); 
+      window.removeEventListener("keydown", painallus);
     }
+  });
+});
+
+document.querySelector(".reset").addEventListener("click", function(){
+  
+  nappaimet = nollaa(); // poistaa localStorage -talletuksen, palauttaa oletusnäppäimet
+
+  // vaihdetaan merkit html:n buttoneihin
+  keys.forEach(function(button, i){
+    button.textContent = nappaimet[i];
   });
 });

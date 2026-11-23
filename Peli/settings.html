@@ -4,25 +4,35 @@
     <title>"Settings"</title>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="kapteeniPos.css"> 
+    <link rel="stylesheet" href="settings.css"> 
     <link rel="icon" href="/Peli/img/possufavi.png"> 
+    <script src="keybindings.js" defer></script>
     <script src="settings.js" defer></script>
 </head>
 <body id="gameBody">
     <div id="taustaPeite">
         <div id="gameMain">
             <div class="slider">
-                <p>volume</p>
+                <p>Äänenvoimakkuus:</p>
                 <input type="range" min="0" max="100" value="100">
             </div>
 
             <div class="keybindings">
-                <p>keybindings</p>
-                <button type="button">a</button>
-                <button type="button">s</button>
-                <button type="button">d</button>
-                <button type="button">f</button>
-                <button type="button">g</button>
-                <button type="button">h</button>
+                <p>Näppäimet:</p>
+                <button type="button"></button>
+                <button type="button"></button>
+                <button type="button"></button>
+                <button type="button"></button>
+                <button type="button"></button>
+                <button type="button"></button>
+            </div>
+
+            <div class="reset">
+                <button type="button">Tyhjennä</button>
+            </div>
+
+            <div class="mainmenu">
+                <button type="button" onclick="location.href='index.html'">Päävalikkoon</button>
             </div>
         </div>
   </div> 
