@@ -1,4 +1,4 @@
-const oletus = ["a", "s", "d", "f", "g", "h"];
+const oletus = ["q", "w", "e", "a", "s", "d"];
 
 function lataa(){
   const nappaimet = localStorage.getItem("keybindings");
