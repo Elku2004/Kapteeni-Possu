@@ -31,7 +31,7 @@ keys.forEach(function (button, i){
         nappaimet[i] = event.key; 
         tallenna(nappaimet); // localStorage-tallennus
       }
-      window.removeEventListener("keydown", handleKeydown);
+      window.removeEventListener("keydown", painallus);
     }
   });
 });
