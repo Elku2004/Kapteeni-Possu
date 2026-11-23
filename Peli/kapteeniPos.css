@@ -39,11 +39,13 @@ body {
     justify-content: center;
     grid-gap: 1em;
     width: 80%;
+    margin: auto;
 }
 
 .gameButton {
     height: 15vh;
     width: 15vw;
+    background-color: gray;
 }
 
 div#peliohje {
@@ -61,5 +63,8 @@ div#peliohje h1 {
 }
 
 #score {
-    font-size: 50px;
+    background-color: white;
+    padding: 1rem;
+    border: solid;
+    font-size: 2rem;
 }
