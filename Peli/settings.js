@@ -1,15 +1,15 @@
 // palauttaa NodeList
 const keys = document.querySelectorAll(".keybindings button");
 
-const keybindingList = []
+const keybindingList = lataa();
 
-keys.forEach(function(button){
-  // lisätään painikkeet listaan
-  keybindingList.push(button.textContent);
+keys.forEach(function(button, i){
+  // vaihdetaan button-näppäimet
+  button.textContent = keybindingList[i];
 });
 
 // iteraatio NodeListin läpi
-keys.forEach(function (button){
+keys.forEach(function (button, i){
   button.addEventListener("click", function(){
     
     // otetaan talteen vanha painike
@@ -28,8 +28,8 @@ keys.forEach(function (button){
       else {
         button.textContent = event.key;
         // päivitetään keybindingList
-        const i = keybindingList.indexOf(vanha);
-        keybindingList[i] = event.key
+        keybindingList[i] = event.key;
+        tallenna(keybindingList);
       }
       window.removeEventListener("keydown", handleKeydown); 
     }
