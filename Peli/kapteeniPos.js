@@ -37,10 +37,12 @@ function startRound (kuinkaMonta, kierros) {
         numbers.push(num)
         i++;
         console.log(i)
-        if (i >= raja) {
+        console.log(kuinkaMonta)
+        if (i >= kuinkaMonta) {
             clearInterval(pelaaPeli);
+            return;
         }}, 1000)
-        console.log(numbers)
+
     }
 
 const gameButtonOne = document.getElementById("gameButtonOne")
@@ -97,7 +99,7 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 1) {
                 varikierros += 1
             } else {
-                alert("Hävisit")
+                win = false
             }
             break;
         case keybindings[1]:
@@ -106,7 +108,7 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 2) {
                 varikierros += 1
             } else {
-                alert("Hävisit")
+                win = false
             }
             break;
         case keybindings[2]:
@@ -115,7 +117,7 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 3) {
                 varikierros += 1
             } else {
-                alert("Hävisit")
+                win = false
             }
             break;
         case keybindings[3]:
@@ -124,7 +126,7 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 4) {
                 varikierros += 1
             } else {
-                alert("Hävisit")
+                win = false
             }
             break;
         case keybindings[4]:
@@ -133,7 +135,7 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 5) {
                 varikierros += 1
             } else {
-                alert("Hävisit")
+                win = false
             }
             break;
         case keybindings[5]:
@@ -142,18 +144,16 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 6) {
                 varikierros += 1
             } else {
-                alert("Hävisit")
+                win = false
             }
     }
 })
 
 
-function startGame() {
-    do {
-        startRound(kuinkaMonta, kierros);
-        kierros++
-    } while (true)
+function startGame(kuinkaMonta, kierros) {
+    startRound(kuinkaMonta, kierros);
 }
+
 // Määritellään muuttujia
 const colorScreen = document.getElementById("colorChangingBox");
 colorScreen.style.backgroundColor = 'black'
@@ -163,5 +163,6 @@ let varikierros = 0;
 let kuinkaMonta = 3;
 const numbers = []; 
 const playerNumbers = [];
-startGame();
-
+let win = true;
+let done = true;
+startGame(kuinkaMonta, kierros);
