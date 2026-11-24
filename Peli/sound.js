@@ -26,6 +26,10 @@ function isoRoh(){
     playSound("sounds/isoröh.mp3")
 }
 
-function bgMusic(){
+function outoBiisi(){
     playSound("sounds/possu.mp3", true);
+}
+
+function tarinaBiisi(){
+    playSound("sounds/about.mp3", true);
 }

@@ -1,7 +1,7 @@
 "use strict";
 
-window.addEventListener("pointerdown", function(){
-  bgMusic();
+window.addEventListener("DOMContentLoaded", function(){
+  outoBiisi();
 },{once: true});
 
 function randomNumero() {
