@@ -98,6 +98,7 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 1) {
                 varikierros += 1
             } else {
+                peliOhiSound()
                 alert("Hävisit")
             }
             break;
@@ -107,6 +108,7 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 2) {
                 varikierros += 1
             } else {
+                peliOhiSound()
                 alert("Hävisit")
             }
             break;
@@ -116,7 +118,9 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 3) {
                 varikierros += 1
             } else {
+                peliOhiSound()
                 alert("Hävisit")
+            
             }
             break;
         case keybindings[3]:
@@ -125,6 +129,7 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 4) {
                 varikierros += 1
             } else {
+                peliOhiSound()
                 alert("Hävisit")
             }
             break;
@@ -134,6 +139,7 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 5) {
                 varikierros += 1
             } else {
+                peliOhiSound()
                 alert("Hävisit")
             }
             break;
@@ -143,6 +149,7 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 6) {
                 varikierros += 1
             } else {
+                peliOhiSound()
                 alert("Hävisit")
             }
     }

@@ -1,8 +1,23 @@
+// ääniliuku
+const slider = document.querySelector('.slider input[type="range"]');
+slider.addEventListener("input",function(){
+  saveVolume(slider.value); // tallentaa arvon localstorageen
+});
+
+const volTallennus = loadVolume();
+if (volTallennus !== null) {
+  slider.value = volTallennus * 100;
+}
+
+window.addEventListener("pointerdown", function(){
+  bgMusic();
+},{once: true});
+  
+
 // quearySelectorAll palauttaa NodeList
 const keys = document.querySelectorAll(".keybindings button");
 // lataa-funktio palauttaa listan kuudesta näppäimestä 
 let nappaimet = lataa();
-
 
 // asetetaan näppäinten merkit html:n buttoneihin
 keys.forEach(function(button, i){
@@ -12,7 +27,6 @@ keys.forEach(function(button, i){
 // iteraatio NodeListin läpi
 keys.forEach(function (button, i){
   button.addEventListener("click", function(){
-    
     // otetaan talteen vanha merkki
     const vanha = button.textContent;
     // prompt
@@ -23,7 +37,7 @@ keys.forEach(function (button, i){
 
       // jos näppäin on jo käytössä > älä tallenna
       if (nappaimet.includes(event.key)){
-        button.textContent = "Näppäin on jos käytössä";
+        button.textContent = "Näppäin on jo käytössä";
         setTimeout(function(){
           button.textContent = vanha;
         }, 2000);
