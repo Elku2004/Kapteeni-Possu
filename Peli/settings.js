@@ -1,3 +1,10 @@
+// jos logoa painaa niin boom
+const kuva = document.getElementById("possukuva");
+kuva.addEventListener ("click", function(){
+    isoRoh();
+});
+
+
 // ääniliuku
 const slider = document.querySelector('.slider input[type="range"]');
 slider.addEventListener("input",function(){
