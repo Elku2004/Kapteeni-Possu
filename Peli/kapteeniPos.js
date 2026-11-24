@@ -27,10 +27,9 @@ function naytaVari(num) {
 }
 
 
-function startGame () {
-    colorScreen.style.backgroundColor = 'black'
+function startRound (kuinkaMonta, kierros) {
     //Vaihtaa väriä raja-muuttujan arvon mukaan, jotta määrä voi kasvaa kierrosten noustessa
-    raja += kierros
+    kuinkaMonta += kierros
     let i = 0;
     const pelaaPeli = setInterval(function() {
         num = randomNumero();
@@ -53,6 +52,7 @@ const gameButtonSix = document.getElementById("gameButtonSix")
 
 const keybindings = lataa();
 
+//Kun näppäin painetaan alas
 addEventListener("keydown", (e) => {
     switch (e.key) {
         case keybindings[0]:
@@ -88,6 +88,7 @@ addEventListener("keydown", (e) => {
     }
 })
 
+//Kun päästetään painikkeesta irti
 addEventListener("keyup", (e) => {
     switch (e.key) {
         case keybindings[0]:
@@ -146,13 +147,21 @@ addEventListener("keyup", (e) => {
     }
 })
 
+
+function startGame() {
+    do {
+        startRound(kuinkaMonta, kierros);
+        kierros++
+    } while (true)
+}
+// Määritellään muuttujia
 const colorScreen = document.getElementById("colorChangingBox");
+colorScreen.style.backgroundColor = 'black'
 let num = 0;
 let kierros = 1;
 let varikierros = 0;
-let raja = 3;
+let kuinkaMonta = 3;
 const numbers = []; 
 const playerNumbers = [];
-
 startGame();
 
