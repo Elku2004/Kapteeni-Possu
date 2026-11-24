@@ -31,25 +31,6 @@ function naytaVari(num) {
     }
 }
 
-
-function startRound (kuinkaMonta, kierros) {
-    //Vaihtaa väriä raja-muuttujan arvon mukaan, jotta määrä voi kasvaa kierrosten noustessa
-    kuinkaMonta += kierros
-    let i = 0;
-    const pelaaPeli = setInterval(function() {
-        num = randomNumero();
-        naytaVari(num)
-        numbers.push(num)
-        i++;
-        console.log(i)
-        console.log(kuinkaMonta)
-        if (i >= kuinkaMonta) {
-            clearInterval(pelaaPeli);
-            return;
-        }}, 1000)
-
-    }
-
 const gameButtonOne = document.getElementById("gameButtonOne")
 const gameButtonTwo = document.getElementById("gameButtonTwo")
 const gameButtonThree = document.getElementById("gameButtonThree")
@@ -97,6 +78,7 @@ addEventListener("keydown", (e) => {
 
 //Kun päästetään painikkeesta irti
 addEventListener("keyup", (e) => {
+    console.log(e.key)
     switch (e.key) {
         case keybindings[0]:
             gameButtonOne.style.backgroundColor = ''
@@ -105,7 +87,6 @@ addEventListener("keyup", (e) => {
                 varikierros += 1
             } else {
                 peliOhiSound()
-                alert("Hävisit")
             }
             break;
         case keybindings[1]:
@@ -115,7 +96,6 @@ addEventListener("keyup", (e) => {
                 varikierros += 1
             } else {
                 peliOhiSound()
-                alert("Hävisit")
             }
             break;
         case keybindings[2]:
@@ -125,7 +105,6 @@ addEventListener("keyup", (e) => {
                 varikierros += 1
             } else {
                 peliOhiSound()
-                alert("Hävisit")
             
             }
             break;
@@ -136,7 +115,6 @@ addEventListener("keyup", (e) => {
                 varikierros += 1
             } else {
                 peliOhiSound()
-                alert("Hävisit")
             }
             break;
         case keybindings[4]:
@@ -146,7 +124,6 @@ addEventListener("keyup", (e) => {
                 varikierros += 1
             } else {
                 peliOhiSound()
-                alert("Hävisit")
             }
             break;
         case keybindings[5]:
@@ -156,16 +133,56 @@ addEventListener("keyup", (e) => {
                 varikierros += 1
             } else {
                 peliOhiSound()
-                alert("Hävisit")
+            }
+        case "Enter":
+            if (gameIsOn === false) {
+                startGame(kuinkaMonta, kierros, aika)
+            } else if(playerNumbers.length == numbers.length) {
+                console.log("Kierros ohi!")
+                kierros += 1
+                aika -= 10
+                startGame(kuinkaMonta, kierros, aika)
+            } else if (gameIsOn === true) {
+                console.log("Restarted!")
+                kierros = 1
+                aika = 1000
+                startGame(kuinkaMonta, kierros, aika)
+            } else {
+                startGame(kuinkaMonta, kierros, aika)
             }
     }
 })
 
+function startRound (kuinkaMonta, kierros) {
+    //Vaihtaa väriä raja-muuttujan arvon mukaan, jotta määrä voi kasvaa kierrosten noustessa
+    kuinkaMonta += kierros
+    let i = 0;
+    const pelaaPeli = setInterval(function() {
+        console.log(`Kierros ${kierros}`)
+        num = randomNumero();
+        naytaVari(num)
+        numbers.push(num)
+        i++;
+        console.log(i)
+        console.log(kuinkaMonta)
+        if (i >= kuinkaMonta) {
+            clearInterval(pelaaPeli);
+            return;
+        }}, 1000)
 
-function startGame(kuinkaMonta, kierros) {
-    startRound(kuinkaMonta, kierros);
+    }
+
+function startGame(kuinkaMonta, kierros, aika) {
+    if (gameIsOn === false) {
+        gameIsOn = true
+    }
+    startRound(kuinkaMonta, kierros, aika);
 }
 
+function restart() {
+    kierros = 1;
+
+}
 // Määritellään muuttujia
 const colorScreen = document.getElementById("colorChangingBox");
 colorScreen.style.backgroundColor = 'black'
@@ -173,8 +190,10 @@ let num = 0;
 let kierros = 1;
 let varikierros = 0;
 let kuinkaMonta = 3;
+let aika = 1000;
 const numbers = []; 
 const playerNumbers = [];
 let win = true;
 let done = true;
-startGame(kuinkaMonta, kierros);
+let gameIsOn = false
+
