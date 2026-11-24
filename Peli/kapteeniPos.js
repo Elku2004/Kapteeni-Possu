@@ -1,4 +1,9 @@
 "use strict";
+
+window.addEventListener("pointerdown", function(){
+  bgMusic();
+},{once: true});
+
 function randomNumero() {
     return parseInt(Math.floor(Math.random() * 6 + 1));
 }
