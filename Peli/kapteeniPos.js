@@ -1,4 +1,9 @@
 "use strict";
+
+window.addEventListener("pointerdown", function(){
+  bgMusic();
+},{once: true});
+
 function randomNumero() {
     return parseInt(Math.floor(Math.random() * 6 + 1));
 }
@@ -99,7 +104,8 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 1) {
                 varikierros += 1
             } else {
-                win = false
+                peliOhiSound()
+                alert("Hävisit")
             }
             break;
         case keybindings[1]:
@@ -108,7 +114,8 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 2) {
                 varikierros += 1
             } else {
-                win = false
+                peliOhiSound()
+                alert("Hävisit")
             }
             break;
         case keybindings[2]:
@@ -117,7 +124,9 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 3) {
                 varikierros += 1
             } else {
-                win = false
+                peliOhiSound()
+                alert("Hävisit")
+            
             }
             break;
         case keybindings[3]:
@@ -126,7 +135,8 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 4) {
                 varikierros += 1
             } else {
-                win = false
+                peliOhiSound()
+                alert("Hävisit")
             }
             break;
         case keybindings[4]:
@@ -135,7 +145,8 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 5) {
                 varikierros += 1
             } else {
-                win = false
+                peliOhiSound()
+                alert("Hävisit")
             }
             break;
         case keybindings[5]:
@@ -144,7 +155,8 @@ addEventListener("keyup", (e) => {
             if (numbers[varikierros] === 6) {
                 varikierros += 1
             } else {
-                win = false
+                peliOhiSound()
+                alert("Hävisit")
             }
     }
 })

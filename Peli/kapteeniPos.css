@@ -184,4 +184,12 @@ a:visited {
     align-items: right;
     justify-content: right;
     padding: 30px;
+    background-color: rgb(94, 94, 94);
+    border-radius: 0;
+
+}
+#kuvapainike {
+    background: transparent;
+    border: none;
+    cursor: pointer;
 }
