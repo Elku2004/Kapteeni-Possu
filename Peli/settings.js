@@ -5,21 +5,29 @@ kuva.addEventListener ("click", function(){
 });
 
 
+let biisi = null;
+
+// taustamusa
+window.addEventListener("pointerdown", function () {
+  if (!biisi) {
+    biisi = asetusBiisi();
+  }
+},{once: true});
+
 // ääniliuku
 const slider = document.querySelector('.slider input[type="range"]');
-slider.addEventListener("input",function(){
-  saveVolume(slider.value); // tallentaa arvon localstorageen
-});
 
 const volTallennus = loadVolume();
 if (volTallennus !== null) {
   slider.value = volTallennus * 100;
 }
 
-//window.addEventListener("pointerdown", function(){
-//  bgMusic();
-//},{once: true});
-  
+slider.addEventListener("input", function () {
+  saveVolume(slider.value); // tallentaa arvon localstorageen
+  if (biisi) {
+    setVolume(biisi);
+  }
+});
 
 // quearySelectorAll palauttaa NodeList
 const keys = document.querySelectorAll(".keybindings button");

@@ -10,13 +10,18 @@ function loadVolume() {
     return vol / 100.;
 }
 
+function setVolume(biisi){
+    biisi.volume = loadVolume();
+}
+
 
 function playSound(src, loop = false){
     const audio = new Audio(src);
     audio.currentTime = 0;
     audio.loop=loop;
     audio.volume = loadVolume();
-    audio.play()
+    audio.play();
+    return audio;
 }
 function roh(){
     playSound("sounds/röh.mp3");
@@ -28,6 +33,10 @@ function isoRoh(){
 
 function outoBiisi(){
     playSound("sounds/possu.mp3", true);
+}
+
+function asetusBiisi(){
+    return playSound("sounds/settings.mp3", true);
 }
 
 function tarinaBiisi(){
