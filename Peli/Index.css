@@ -7,7 +7,7 @@ a {
 }
 .ylapalkki {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     background-color: rgb(94, 94, 94);
     color: aliceblue;
     justify-content: center;
@@ -79,4 +79,12 @@ a:visited {
     border-radius: 20px;
     justify-content: left;
     align-items: left;
+}
+#possukuva {
+    display: grid;
+    width: 100px;
+    height: 100px;
+    align-items: right;
+    justify-content: right;
+    padding: 30px;
 }
