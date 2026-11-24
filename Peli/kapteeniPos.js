@@ -26,25 +26,23 @@ function naytaVari(num) {
     }
 }
 
-function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-}
 
-
-async function startGame () {
+function startGame () {
     colorScreen.style.backgroundColor = 'black'
-    raja += kierros
     //Vaihtaa väriä raja-muuttujan arvon mukaan, jotta määrä voi kasvaa kierrosten noustessa
-    for (let i = 1; i <= raja; i++) {
+    raja += kierros
+    let i = 0;
+    const pelaaPeli = setInterval(function() {
         num = randomNumero();
-        naytaVari(num);
-        numbers.push(num);
-        await sleep(500)
+        naytaVari(num)
+        numbers.push(num)
+        i++;
+        console.log(i)
+        if (i >= raja) {
+            clearInterval(pelaaPeli);
+        }}, 1000)
+        console.log(numbers)
     }
-    console.log(numbers)
-    }
-
-
 
 const gameButtonOne = document.getElementById("gameButtonOne")
 const gameButtonTwo = document.getElementById("gameButtonTwo")
