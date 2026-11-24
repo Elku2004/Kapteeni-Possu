@@ -9,9 +9,9 @@ if (volTallennus !== null) {
   slider.value = volTallennus * 100;
 }
 
-window.addEventListener("pointerdown", function(){
-  bgMusic();
-},{once: true});
+//window.addEventListener("pointerdown", function(){
+//  bgMusic();
+//},{once: true});
   
 
 // quearySelectorAll palauttaa NodeList
