@@ -1,6 +1,6 @@
 "use strict";
 
-window.addEventListener("DOMContentLoaded", function(){
+window.addEventListener("pointerdown", function(){
   outoBiisi();
 },{once: true});
 

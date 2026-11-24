@@ -1,3 +1,3 @@
-window.addEventListener("click", function(){
+window.addEventListener("pointerdown", function(){
     tarinaBiisi();
-});
+},{once: true});
