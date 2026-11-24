@@ -18,8 +18,12 @@ function playSound(src, loop = false){
     audio.volume = loadVolume();
     audio.play()
 }
-function peliOhiSound(){
+function roh(){
     playSound("sounds/röh.mp3");
+}
+
+function isoRoh(){
+    playSound("sounds/isoröh.mp3")
 }
 
 function bgMusic(){
