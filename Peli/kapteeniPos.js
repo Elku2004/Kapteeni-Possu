@@ -46,18 +46,19 @@ const gameButtonSix = document.getElementById("gameButtonSix")
 const gameButtons = [gameButtonOne, gameButtonTwo, gameButtonThree, gameButtonFour, gameButtonFive, gameButtonSix]
 const keybindings = lataa();
 
-//Kun näppäin painetaan alas
-addEventListener("keydown", (e) => {
+//Kun painetaan
+function keyPressed(e) {
     if (keybindings.includes(e.key)) {
+        console.log(e)
         let pressedKey = keybindings.indexOf(e.key);
         gameButtons[pressedKey].style.background = 'black';
         colorScreen.style.backgroundColor = colors[pressedKey];
+        console.log("oikea painike")
     }
-})
+}
 
-
-//Kun päästetään painikkeesta irti
-addEventListener("keyup", (e) => {
+//Kun päästää irti
+function keyLetGo(e) {
     if (keybindings.includes(e.key)) {
         colorScreen.style.backgroundColor = 'black';
         let pressedKey = keybindings.indexOf(e.key);
@@ -69,23 +70,40 @@ addEventListener("keyup", (e) => {
         } else {
             roh();
         }
-    } else if (e.key === "Enter") {
-            if (gameIsOn === false) {
-                startGame(kuinkaMonta, kierros, aika)
-            } else if(playerNumbers.length == numbers.length) {
-                console.log("Kierros ohi!")
-                kierros += 1
-                aika -= 10
-                startGame(kuinkaMonta, kierros, aika)
-            } else if (gameIsOn === true) {
-                console.log("Restarted!")
-                kierros = 1
-                aika = 1000
-                startGame(kuinkaMonta, kierros, aika)
-            } else {
-                startGame(kuinkaMonta, kierros, aika)
-            }
-    }
+    }}
+
+//buttonsActivate mahdollistaa näppäinten uudelleenkäyttöönoton
+function buttonsActivate() {
+
+    //Kun näppäin painetaan alas, painettu näppäin muuttuu mustaksi ja teletappinäyttö näyttää painetun värin
+    addEventListener("keydown", keyPressed)
+
+    //Kun päästetään painikkeesta irti
+    addEventListener("keyup", keyLetGo)
+
+}
+
+//Ottaa painikkeet pois käytöstä kun värejä näytetään
+function buttonsDeactivate () {
+
+    removeEventListener("keydown", keyPressed)
+
+    removeEventListener("keyup", keyLetGo)
+}
+/*Enter -painiketta painaessa tarkistaa: 
+    1. Onko peli aloitettu, jos ei aloittaa sen 
+    2. Jos numerot on oikein, jatkaa seuraavalle kierrokselle 
+*/
+addEventListener ("keyup", (e) => {
+    if (e.key === "Enter")
+        if (gameIsOn === false) {
+            startGame(kuinkaMonta, kierros, aika)
+        } else if(playerNumbers.length == numbers.length) {
+            console.log("Kierros ohi!")
+            kierros += 1
+            aika -= 10
+            startGame(kuinkaMonta, kierros, aika)
+        }
 })
 
 //startGame funktion sisällä. kuinkaMonta + kierros on värien määrä joka näytetään.
@@ -95,7 +113,7 @@ function startRound (kuinkaMonta, kierros) {
     let i = 0;
     //Tekee kierrosten verran värejä, sekunnin välein
     const pelaaPeli = setInterval(function() {
-        console.log(`Kierros ${kierros}`)
+        buttonsDeactivate();
         num = randomNumero();
         naytaVari(num)
         numbers.push(num)
@@ -103,6 +121,7 @@ function startRound (kuinkaMonta, kierros) {
         console.log(i)
         console.log(kuinkaMonta)
         if (i >= kuinkaMonta) {
+            buttonsActivate();
             clearInterval(pelaaPeli);
             return;
         }}, 1000)
