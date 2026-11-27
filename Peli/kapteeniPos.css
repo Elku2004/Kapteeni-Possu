@@ -142,7 +142,7 @@ a {
 }
 .ylapalkki {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
     background-color: rgb(94, 94, 94);
     color: aliceblue;
     justify-content: center;
@@ -231,4 +231,19 @@ a:visited {
     background: transparent;
     border: none;
     cursor: pointer;
+}
+
+#klikkausmaara {
+    color: aliceblue;
+    padding: 0px;
+    align-items: center;
+    justify-self: left;
+    font-size: 30px;
+}
+.klikkausmaara1 {
+    color: rgb(0, 133, 250);
+    padding: 0px;
+    align-items: center;
+    justify-self: left;
+    font-size: 30px;
 }
