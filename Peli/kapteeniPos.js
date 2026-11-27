@@ -116,22 +116,21 @@ function startRound (kuinkaMonta, kierros) {
     let i = 0;
     //Tekee kierrosten verran värejä, sekunnin välein
     const pelaaPeli = setInterval(function() {
-        buttonsDeactivate();
+        if (i >= kuinkaMonta) {
+            buttonsActivate();
+            colorScreen.style.backgroundColor = 'black'
+            colorScreenText.textContent = ''
+            clearInterval(pelaaPeli);
+            return;
+        }
         num = randomNumero();
         naytaVari(num)
         colorScreenText.textContent = i + 1
         numbers.push(num)
         i++;
         console.log(i)
-        console.log(kuinkaMonta)
-        if (i >= kuinkaMonta) {
-            buttonsActivate();
-            colorScreenText.textContent = ''
-            clearInterval(pelaaPeli);
-            return;
-        }}, 1000)
-
-    }
+        }, 1000)
+}
 
 //Näyttää annetut pisteet ja palauttaa pisteet että se tallennetaan
 function pisteet(kierros) {
@@ -146,6 +145,7 @@ function startGame(kuinkaMonta, kierros, aika) {
     if (gameIsOn === false) {
         gameIsOn = true
     }
+    buttonsDeactivate();
     startRound(kuinkaMonta, kierros, aika);
 }
 
