@@ -28,7 +28,7 @@ function roh(){
 }
 
 function isoRoh(){
-    playSound("sounds/isoröh.mp3")
+    playSound("sounds/isoröh.mp3");
 }
 
 function outoBiisi(){
