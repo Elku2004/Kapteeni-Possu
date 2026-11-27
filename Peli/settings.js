@@ -8,7 +8,7 @@ kuva.addEventListener ("click", function(){
 let biisi = null;
 
 // taustamusa
-window.addEventListener("pointerdown", function () {
+window.addEventListener("pointerdown", function(){
   if (!biisi) {
     biisi = asetusBiisi();
   }

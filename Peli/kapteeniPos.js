@@ -43,7 +43,7 @@ const gameButtonThree = document.getElementById("gameButtonThree")
 const gameButtonFour = document.getElementById("gameButtonFour")
 const gameButtonFive = document.getElementById("gameButtonFive")
 const gameButtonSix = document.getElementById("gameButtonSix")
-
+const gameButtons = [gameButtonOne, gameButtonTwo, gameButtonThree, gameButtonFour, gameButtonFive, gameButtonSix]
 const keybindings = lataa();
 
 //Kun näppäin painetaan alas
@@ -91,6 +91,7 @@ addEventListener("keyup", (e) => {
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 1) {
                 varikierros += 1
+                score = pisteet(kierros);
             } else {
                 roh()
             }
@@ -100,6 +101,7 @@ addEventListener("keyup", (e) => {
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 2) {
                 varikierros += 1
+                score = pisteet(kierros)
             } else {
                 roh()
             }
@@ -109,6 +111,7 @@ addEventListener("keyup", (e) => {
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 3) {
                 varikierros += 1
+                score = pisteet(kierros)
             } else {
                 roh()
             
@@ -119,6 +122,7 @@ addEventListener("keyup", (e) => {
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 4) {
                 varikierros += 1
+                score = pisteet(kierros)
             } else {
                 roh()
             }
@@ -128,6 +132,7 @@ addEventListener("keyup", (e) => {
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 5) {
                 varikierros += 1
+                score = pisteet(kierros)
             } else {
                 roh()
             }
@@ -137,6 +142,7 @@ addEventListener("keyup", (e) => {
             colorScreen.style.backgroundColor = 'black'
             if (numbers[varikierros] === 6) {
                 varikierros += 1
+                score = pisteet(kierros)
             } else {
                 roh()
             }
@@ -159,10 +165,13 @@ addEventListener("keyup", (e) => {
     }
 })
 
+//startGame funktion sisällä. kuinkaMonta + kierros on värien määrä joka näytetään.
 function startRound (kuinkaMonta, kierros) {
     //Vaihtaa väriä raja-muuttujan arvon mukaan, jotta määrä voi kasvaa kierrosten noustessa
     kuinkaMonta += kierros
     let i = 0;
+
+    //Tekee kierrosten verran värejä, sekunnin välein
     const pelaaPeli = setInterval(function() {
         console.log(`Kierros ${kierros}`)
         num = randomNumero();
@@ -178,6 +187,15 @@ function startRound (kuinkaMonta, kierros) {
 
     }
 
+//Näyttää annetut pisteet ja palauttaa pisteet että se tallennetaan
+function pisteet(kierros) {
+    score += 30 * kierros
+    let naytascore = ("000" + score).slice(-5)
+    scoreDisplay.textContent = `SCORE: ${naytascore}`
+    return score;
+}
+
+//Aloittaa pelin ja muuttaa gameIsOn todeksi, kun peli käynnistetään
 function startGame(kuinkaMonta, kierros, aika) {
     if (gameIsOn === false) {
         gameIsOn = true
@@ -197,6 +215,8 @@ let kierros = 1;
 let varikierros = 0;
 let kuinkaMonta = 3;
 let aika = 1000;
+let score = 0;
+let scoreDisplay = document.getElementById("score");
 const numbers = []; 
 const playerNumbers = [];
 let win = true;
