@@ -6,12 +6,12 @@ function animoi(){
 
 setInterval(animoi,50);
 
-const kuva = document.getElementById("possukuva");
-kuva.addEventListener("click", function(){
-    kuva.src = "img/iso possu vink.png";
+const logokuva = document.getElementById("possukuva");
+logokuva.addEventListener("click", function(){
+    logokuva.src = "img/iso possu vink.png";
     
     setTimeout(function(){
-        kuva.src = "img/iso possu.png";
+        logokuva.src = "img/iso possu.png";
     }, 200);
 
 });
