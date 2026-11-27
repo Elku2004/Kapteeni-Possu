@@ -119,12 +119,14 @@ function startRound (kuinkaMonta, kierros) {
         buttonsDeactivate();
         num = randomNumero();
         naytaVari(num)
+        colorScreenText.textContent = i + 1
         numbers.push(num)
         i++;
         console.log(i)
         console.log(kuinkaMonta)
         if (i >= kuinkaMonta) {
             buttonsActivate();
+            colorScreenText.textContent = ''
             clearInterval(pelaaPeli);
             return;
         }}, 1000)
@@ -158,6 +160,7 @@ function gameOver () {
 
 // Määritellään muuttujia
 const colorScreen = document.getElementById("colorChangingBox");
+const colorScreenText = document.getElementById("gameRounds")
 colorScreen.style.backgroundColor = 'black'
 let num = 0;
 let kierros = 1;
