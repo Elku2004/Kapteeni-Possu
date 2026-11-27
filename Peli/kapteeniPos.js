@@ -134,7 +134,7 @@ function startRound (kuinkaMonta, kierros) {
 
 //Näyttää annetut pisteet ja palauttaa pisteet että se tallennetaan
 function pisteet(kierros) {
-    score += 300000 * kierros
+    score += 30 * kierros
     if (score < 99999) {
         let naytascore = ("000" + score).slice(-5)
         scoreDisplay.textContent = `SCORE: ${naytascore}`
