@@ -46,3 +46,6 @@ function tarinaBiisi(){
 function vauhtiBiisi(){
     playSound("sounds/leaderb.mp3", true);
 }
+
+
+
