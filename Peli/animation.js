@@ -1,7 +1,7 @@
 let i = 0;
 function animoi(){
     i++;
-    if (i == 390){
+    if (i == 1920){
         i = 0;
     }
     document.body.style.backgroundPosition = `${i}px 0px`;
