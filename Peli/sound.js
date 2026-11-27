@@ -42,3 +42,7 @@ function asetusBiisi(){
 function tarinaBiisi(){
     playSound("sounds/about.mp3", true);
 }
+
+function vauhtiBiisi(){
+    playSound("sounds/leaderb.mp3", true);
+}
