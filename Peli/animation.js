@@ -1,6 +1,9 @@
 let i = 0;
 function animoi(){
     i++;
+    if (i == 390){
+        i = 0;
+    }
     document.body.style.backgroundPosition = `${i}px 0px`;
 };
 
@@ -13,5 +16,4 @@ logokuva.addEventListener("click", function(){
     setTimeout(function(){
         logokuva.src = "img/iso possu.png";
     }, 200);
-
 });
