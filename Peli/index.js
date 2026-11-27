@@ -14,11 +14,13 @@ painallus.addEventListener("click", () => {
     localStorage.setItem("määrä", numero);
     let klikkausmaara = document.querySelector("#klikkausmaara").innerHTML = (numero);
     
-});
-/*
- if (numero == 700) {
-        let testi = document.querySelector("#klikkausmaara").innerHTML = "<p id='klikkausmaara1'></p>";
-        let klikkausmaara = document.querySelector("#klikkausmaara").innerHTML = (numero);
 
-    }
-*/
+
+if (numero >= 50) {
+    document.querySelector("#klikkausmaara").innerHTML =
+        "<p id='klikkausmaara1'>" + numero + "</p>";
+}
+
+});
+
+
