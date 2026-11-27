@@ -46,123 +46,64 @@ const gameButtonSix = document.getElementById("gameButtonSix")
 const gameButtons = [gameButtonOne, gameButtonTwo, gameButtonThree, gameButtonFour, gameButtonFive, gameButtonSix]
 const keybindings = lataa();
 
-//Kun näppäin painetaan alas
-addEventListener("keydown", (e) => {
-    switch (e.key) {
-        case keybindings[0]:
-            gameButtonOne.style.backgroundColor = 'black'
-            colorScreen.style.backgroundColor = 'red'
-            playerNumbers.push(1)
-            break;
-        case keybindings[1]:
-            gameButtonTwo.style.backgroundColor = 'black'
-            colorScreen.style.backgroundColor = 'orange'
-            playerNumbers.push(2)
-            break;
-        case keybindings[2]:
-            gameButtonThree.style.backgroundColor = 'black'
-            colorScreen.style.backgroundColor = 'yellow'
-            playerNumbers.push(3)
-            break;
-        case keybindings[3]:
-            gameButtonFour.style.backgroundColor = 'black'
-            colorScreen.style.backgroundColor = 'green'
-            playerNumbers.push(4)
-            break;
-        case keybindings[4]:
-            gameButtonFive.style.backgroundColor = 'black'
-            colorScreen.style.backgroundColor = 'blue'
-            playerNumbers.push(5)
-            break;
-        case keybindings[5]:
-            gameButtonSix.style.backgroundColor = 'black'
-            colorScreen.style.backgroundColor = 'purple'
-            playerNumbers.push(6)
-            break;
+//Kun painetaan
+function keyPressed(e) {
+    if (keybindings.includes(e.key)) {
+        console.log(e)
+        let pressedKey = keybindings.indexOf(e.key);
+        gameButtons[pressedKey].style.background = 'black';
+        colorScreen.style.backgroundColor = colors[pressedKey];
+        console.log("oikea painike")
     }
-})
+}
 
-//Kun päästetään painikkeesta irti
-addEventListener("keyup", (e) => {
-    console.log(e.key)
-    switch (e.key) {
-        case keybindings[0]:
-            gameButtonOne.style.backgroundColor = ''
-            colorScreen.style.backgroundColor = 'black'
-            if (numbers[varikierros] === 1) {
-                varikierros += 1
-                score = pisteet(kierros);
-            } else {
-                roh()
-            }
-            break;
-        case keybindings[1]:
-            gameButtonTwo.style.backgroundColor = ''
-            colorScreen.style.backgroundColor = 'black'
-            if (numbers[varikierros] === 2) {
-                varikierros += 1
-                score = pisteet(kierros)
-            } else {
-                roh()
-            }
-            break;
-        case keybindings[2]:
-            gameButtonThree.style.backgroundColor = ''
-            colorScreen.style.backgroundColor = 'black'
-            if (numbers[varikierros] === 3) {
-                varikierros += 1
-                score = pisteet(kierros)
-            } else {
-                roh()
-            
-            }
-            break;
-        case keybindings[3]:
-            gameButtonFour.style.backgroundColor = ''
-            colorScreen.style.backgroundColor = 'black'
-            if (numbers[varikierros] === 4) {
-                varikierros += 1
-                score = pisteet(kierros)
-            } else {
-                roh()
-            }
-            break;
-        case keybindings[4]:
-            gameButtonFive.style.backgroundColor = ''
-            colorScreen.style.backgroundColor = 'black'
-            if (numbers[varikierros] === 5) {
-                varikierros += 1
-                score = pisteet(kierros)
-            } else {
-                roh()
-            }
-            break;
-        case keybindings[5]:
-            gameButtonSix.style.backgroundColor = ''
-            colorScreen.style.backgroundColor = 'black'
-            if (numbers[varikierros] === 6) {
-                varikierros += 1
-                score = pisteet(kierros)
-            } else {
-                roh()
-            }
-        case "Enter":
-            if (gameIsOn === false) {
-                startGame(kuinkaMonta, kierros, aika)
-            } else if(playerNumbers.length == numbers.length) {
-                console.log("Kierros ohi!")
-                kierros += 1
-                aika -= 10
-                startGame(kuinkaMonta, kierros, aika)
-            } else if (gameIsOn === true) {
-                console.log("Restarted!")
-                kierros = 1
-                aika = 1000
-                startGame(kuinkaMonta, kierros, aika)
-            } else {
-                startGame(kuinkaMonta, kierros, aika)
-            }
-    }
+//Kun päästää irti
+function keyLetGo(e) {
+    if (keybindings.includes(e.key)) {
+        colorScreen.style.backgroundColor = 'black';
+        let pressedKey = keybindings.indexOf(e.key);
+        gameButtons[pressedKey].style.backgroundColor = '';
+        if (numbers[varikierros] === pressedKey + 1) {
+            varikierros += 1;
+            score = pisteet(kierros);
+            playerNumbers.push(pressedKey + 1)
+        } else {
+            roh();
+        }
+    }}
+
+//buttonsActivate mahdollistaa näppäinten uudelleenkäyttöönoton
+function buttonsActivate() {
+
+    //Kun näppäin painetaan alas, painettu näppäin muuttuu mustaksi ja teletappinäyttö näyttää painetun värin
+    addEventListener("keydown", keyPressed)
+
+    //Kun päästetään painikkeesta irti
+    addEventListener("keyup", keyLetGo)
+
+}
+
+//Ottaa painikkeet pois käytöstä kun värejä näytetään
+function buttonsDeactivate () {
+
+    removeEventListener("keydown", keyPressed)
+
+    removeEventListener("keyup", keyLetGo)
+}
+/*Enter -painiketta painaessa tarkistaa: 
+    1. Onko peli aloitettu, jos ei aloittaa sen 
+    2. Jos numerot on oikein, jatkaa seuraavalle kierrokselle 
+*/
+addEventListener ("keyup", (e) => {
+    if (e.key === "Enter")
+        if (gameIsOn === false) {
+            startGame(kuinkaMonta, kierros, aika)
+        } else if(playerNumbers.length == numbers.length) {
+            console.log("Kierros ohi!")
+            kierros += 1
+            aika -= 10
+            startGame(kuinkaMonta, kierros, aika)
+        }
 })
 
 //startGame funktion sisällä. kuinkaMonta + kierros on värien määrä joka näytetään.
@@ -170,10 +111,9 @@ function startRound (kuinkaMonta, kierros) {
     //Vaihtaa väriä raja-muuttujan arvon mukaan, jotta määrä voi kasvaa kierrosten noustessa
     kuinkaMonta += kierros
     let i = 0;
-
     //Tekee kierrosten verran värejä, sekunnin välein
     const pelaaPeli = setInterval(function() {
-        console.log(`Kierros ${kierros}`)
+        buttonsDeactivate();
         num = randomNumero();
         naytaVari(num)
         numbers.push(num)
@@ -181,6 +121,7 @@ function startRound (kuinkaMonta, kierros) {
         console.log(i)
         console.log(kuinkaMonta)
         if (i >= kuinkaMonta) {
+            buttonsActivate();
             clearInterval(pelaaPeli);
             return;
         }}, 1000)
@@ -207,6 +148,7 @@ function restart() {
     kierros = 1;
 
 }
+
 // Määritellään muuttujia
 const colorScreen = document.getElementById("colorChangingBox");
 colorScreen.style.backgroundColor = 'black'
@@ -219,6 +161,7 @@ let score = 0;
 let scoreDisplay = document.getElementById("score");
 const numbers = []; 
 const playerNumbers = [];
+const colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple']
 let win = true;
 let done = true;
 let gameIsOn = false
