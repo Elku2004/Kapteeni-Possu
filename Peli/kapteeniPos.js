@@ -85,11 +85,10 @@ function buttonsActivate() {
 
 //Ottaa painikkeet pois käytöstä kun värejä näytetään
 function buttonsDeactivate () {
-
     removeEventListener("keydown", keyPressed)
-
     removeEventListener("keyup", keyLetGo)
 }
+
 /*Enter -painiketta painaessa tarkistaa: 
     1. Onko peli aloitettu, jos ei aloittaa sen 
     2. Jos numerot on oikein, jatkaa seuraavalle kierrokselle 
@@ -103,6 +102,8 @@ addEventListener ("keyup", (e) => {
             kierros += 1
             aika -= 10
             startGame(kuinkaMonta, kierros, aika)
+        } else {
+            roh()
         }
 })
 
