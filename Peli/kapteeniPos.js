@@ -93,7 +93,7 @@ function buttonsDeactivate () {
     1. Onko peli aloitettu, jos ei aloittaa sen 
     2. Jos numerot on oikein, jatkaa seuraavalle kierrokselle 
 */
-addEventListener ("keyup", (e) => {
+function enterKeyEvent (e) {
     if (e.key === "Enter")
         if (gameIsOn === false) {
             startGame(kuinkaMonta, kierros, aika)
@@ -105,7 +105,9 @@ addEventListener ("keyup", (e) => {
         } else {
             roh()
         }
-})
+}
+
+addEventListener ("keyup", enterKeyEvent)
 
 //startGame funktion sisällä. kuinkaMonta + kierros on värien määrä joka näytetään.
 function startRound (kuinkaMonta, kierros) {
@@ -145,8 +147,12 @@ function startGame(kuinkaMonta, kierros, aika) {
     startRound(kuinkaMonta, kierros, aika);
 }
 
-function restart() {
-    kierros = 1;
+//Game Over ilmestyy, kun tätä funktiota kutsutaan
+function gameOver () {
+    removeEventListener ("keyup", enterKeyEvent)
+    buttonsDeactivate();
+    const gameOverScreen = document.getElementById("gameOver")
+    gameOverScreen.style.display = 'flex'
 
 }
 
