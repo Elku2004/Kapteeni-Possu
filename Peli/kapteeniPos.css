@@ -37,6 +37,33 @@ body {
     align-items: center;
 }
 
+#gameOver {
+    position: fixed;
+    border: solid;
+    min-width: 5rem;
+    width: 30%;
+    aspect-ratio: 1 / 1;
+    background-color: white;
+    display: none;
+    flex-direction: column;
+    justify-content: baseline;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+#nameInputSpot{
+    height: 10%;
+    width: 80%;
+}
+
+#displayUserScore {
+    font-size: 200%;
+}
+
+#submitUserScore {
+    height: 10%;
+    width: 80%;
+}
 
 #gameRounds {
     font-size: 6rem;
