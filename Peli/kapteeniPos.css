@@ -147,12 +147,13 @@ a {
     color: aliceblue;
     justify-content: center;
     align-items: center;
+    text-align: center;
 }
 #otsikko1 {
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    padding: 30px;
+    padding: 0;
     font-size: 45px;
     text-align: center;
 }
@@ -233,6 +234,8 @@ a:visited {
     cursor: pointer;
 }
 
+
+/* possulogo painallusten määrä ja värin vaihto*/
 #klikkausmaara {
     color: aliceblue;
     padding: 0px;
@@ -240,8 +243,8 @@ a:visited {
     justify-self: left;
     font-size: 30px;
 }
-.klikkausmaara1 {
-    color: rgb(0, 133, 250);
+#klikkausmaara1 {
+    color: rgb(213, 173, 11);
     padding: 0px;
     align-items: center;
     justify-self: left;

@@ -212,3 +212,14 @@ let win = true;
 let done = true;
 let gameIsOn = false
 
+/*function intervalTesti () {}
+    setInterval(function(){
+        console.log("moi")
+        return;
+    }, 2000)
+
+let se = intervalTesti();
+setTimeout(function() {
+    console.log(se);
+    clearInterval(se);
+}, 10000) */
