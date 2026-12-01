@@ -102,6 +102,8 @@ function enterKeyEvent (e) {
             kierros += 1
             aika -= 10
             startGame(kuinkaMonta, kierros, aika)
+            clearInterval(ajastin); // enterin kohdalla ajastin tekee jotain
+            // tää pitää korjata
         } else {
             roh()
         }
@@ -121,6 +123,10 @@ function startRound (kuinkaMonta, kierros) {
             colorScreen.style.backgroundColor = 'black'
             colorScreenText.textContent = ''
             clearInterval(pelaaPeli);
+            setInterval(ajastin); // kutsutaan timerin(ajastimen) aloitus
+            // tää Interval aiheuttaa ton flickering, setTimeout ei aiheuta.
+            // jos sen ajan määrän pystyis tallentaan muuttujaan ja siitä aika jatkuis seuraavalla kierroksella 
+            // nii saattais toimia paremmin?
             return;
         }
         num = randomNumero();
@@ -162,6 +168,31 @@ function gameOver () {
 
 }
 
+//timer tässä
+const timerBar = document.querySelector(".timerAnimoitu");
+const fulltimerBar = document.querySelector(".timerProgress");
+
+let ajastin = function timerStart() {
+    const kierrosAika = 15; // täysi aika
+    let kuluvaAika = kierrosAika; // sekuntit alkaa täydestä ajasta
+    
+    let countDown = setInterval(function() {
+        kuluvaAika--; //  vähentyy
+        let progressWidth = kuluvaAika / kierrosAika * 100; // laskee ja kertoo prosenteiksi progress bar-widthiin
+
+        // timerin kulkiessa:
+        if (kuluvaAika != 0) {
+            timerBar.style.width = progressWidth + "%"; // muuttaa leveyden sekuntien mukaan
+        if (playerNumbers.length === numbers.length) { // tarkistaa onko oikein ???? kysymysmerkki en muistanu tarkasti mikä tän idea oli
+            clearInterval(); // tää kans aiheuttaa tota flickeröintii jos painallus menee vääärin
+        }
+        } else { // muuten tulee game over (ja tää ei toimi)
+            timerBar.style.width = "0%";
+            gameOver;
+        }
+    }, 1000); // 1000 = 1 s
+}
+
 // Määritellään muuttujia
 const colorScreen = document.getElementById("colorChangingBox");
 const colorScreenText = document.getElementById("gameRounds")
@@ -176,7 +207,19 @@ let scoreDisplay = document.getElementById("score");
 const numbers = []; 
 const playerNumbers = [];
 const colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple']
+// pitää lisätä kutsu timerille koska poistin sen et voin pullaa ja unohin miten  se tehään ok
 let win = true;
 let done = true;
 let gameIsOn = false
 
+/*function intervalTesti () {}
+    setInterval(function(){
+        console.log("moi")
+        return;
+    }, 2000)
+
+let se = intervalTesti();
+setTimeout(function() {
+    console.log(se);
+    clearInterval(se);
+}, 10000) */
