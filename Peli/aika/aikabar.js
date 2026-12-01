@@ -1,28 +1,64 @@
-"use strict";
+        //timer
+        const progressBar = document.querySelector(".timerAnimate");
 
-const countdownelement = document.querySelector(".countdown");
-const progressbarelement = document.querySelector(".progress");
+        function timerStart() {
+            const fullInterval = 15; // täysi aika
+            let interval = 15; // sekuntit
+            let checkGameOver = false;
 
-let remainingTime = 30; // seconds
-const totalTime = remainingTime;
-const lowOnTime = 5; // seconds
+            let countDown = setInterval(() => {
+                interval--; //  vähentyy
 
-function countdown() {
-    if (remainingTime > 0) {
-        // update countdown timer
-        countdownelement.textContent = remainingTime;
+                let progressWidth = interval / fullInterval * 100; // laskee ja kertoo prosenteiksi progress bar-widthiin
 
-        //update progress bad
-        const progress = ((totalTime - remainingTime) / totalTime) * 100;
-        progressbarelement.style.width = `${progress}`;
-
-        remainingTime--;
-        setTimeout(countdown, 1000);
-    } else {
-        //countdown finished
-        <code>progressbarelement.style.width = "100%";
-        countdownelement.textContent = "Time's over";</code>
+                // timerin kulkiessa:
+                if (interval > 0) {
+                    progressBar.style.width = progressWidth + "%";
+                } else {
+                    clearInterval(countDown); // resetoi
+                    progressBar.style.width = "0%";
+                    let checkGameOver = true;
+                }
+            }, 1000); // 1000 = 1 s
+        }
+        
+        timerStart();
+            return;
+        }}, 1000)
+        return;
     }
-}
 
-countdown();
+
+            clearInterval(ajastin); // enterin kohdalla ajastin tekee jotain
+
+setInterval(ajastin); // kutsutaan timerin(ajastimen) aloitus
+// tää Interval aiheuttaa ton flickering, setTimeout ei aiheuta.
+// jos sen ajan määrän pystyis tallentaan muuttujaan ja siitä aika jatkuis seuraavalla kierroksella 
+// nii saattais toimia paremmin?
+
+
+
+//timer tässä
+const timerBar = document.querySelector(".timerAnimoitu");
+const fulltimerBar = document.querySelector(".timerProgress");
+
+let ajastin = function timerStart() {
+    const kierrosAika = 15; // täysi aika
+    let kuluvaAika = kierrosAika; // sekuntit alkaa täydestä ajasta
+    
+    let countDown = setInterval(function() {
+        kuluvaAika--; //  vähentyy
+        let progressWidth = kuluvaAika / kierrosAika * 100; // laskee ja kertoo prosenteiksi progress bar-widthiin
+
+        // timerin kulkiessa:
+        if (kuluvaAika != 0) {
+            timerBar.style.width = progressWidth + "%"; // muuttaa leveyden sekuntien mukaan
+        if (playerNumbers.length === numbers.length) { // tarkistaa onko oikein ???? kysymysmerkki en muistanu tarkasti mikä tän idea oli
+            clearInterval(); // tää kans aiheuttaa tota flickeröintii jos painallus menee vääärin
+        }
+        } else { // muuten tulee game over (ja tää ei toimi)
+            timerBar.style.width = "0%";
+            gameOver;
+        }
+    }, 1000); // 1000 = 1 s
+}

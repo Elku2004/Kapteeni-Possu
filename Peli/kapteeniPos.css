@@ -247,3 +247,21 @@ a:visited {
     justify-self: left;
     font-size: 30px;
 }
+
+
+/* TIMER */
+.timerProgress {
+    position: relative;
+    width: 100%; /* sama kuin #colorChangingBox */
+    height: 40px;
+    background-color: rgb(214, 213, 213);
+    border-radius: 10px;
+}
+
+.timerAnimoitu {
+    position:absolute;
+    height: 100%;
+    width: 100%;
+    background-color:rgb(251, 90, 116);
+    border-radius: 10px;
+}
