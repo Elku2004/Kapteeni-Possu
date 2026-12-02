@@ -53,7 +53,6 @@ function keyPressed(e) {
         let pressedKey = keybindings.indexOf(e.key);
         gameButtons[pressedKey].style.background = 'black';
         colorScreen.style.backgroundColor = colors[pressedKey];
-        console.log("oikea painike")
     }
 }
 
@@ -65,10 +64,20 @@ function keyLetGo(e) {
         gameButtons[pressedKey].style.backgroundColor = '';
         if (numbers[varikierros] === pressedKey + 1) {
             varikierros += 1;
+            score += 30 * kierros
             score = pisteet(kierros);
             playerNumbers.push(pressedKey + 1)
         } else {
+            kuluvaAika--;
+            timerBar.style.width = oneSecond * kuluvaAika + "%";
+            score -= 5
+            pisteet(score) 
             roh();
+            if (kuluvaAika == 0) { //Peli ohi
+                timerBar.style.width = "0%";
+                gameOver();
+                clearInterval(countDown);
+            } 
         }
     }}
 
@@ -99,10 +108,12 @@ function enterKeyEvent (e) {
             startGame(kuinkaMonta, kierros, aika)
         } else if(playerNumbers.length == numbers.length) {
             console.log("Kierros ohi!")
+            clearInterval(countDown);
+            timerBar.style.width = '100%'
             kierros += 1
             aika -= 10
             startGame(kuinkaMonta, kierros, aika)
-            clearInterval(ajastin); // enterin kohdalla ajastin tekee jotain
+            clearInterval(countDown); // enterin kohdalla ajastin tekee jotain
             // tää pitää korjata
         } else {
             roh()
@@ -123,7 +134,7 @@ function startRound (kuinkaMonta, kierros) {
             colorScreen.style.backgroundColor = 'black'
             colorScreenText.textContent = ''
             clearInterval(pelaaPeli);
-            setInterval(ajastin); // kutsutaan timerin(ajastimen) aloitus
+            timerStart();// kutsutaan timerin(ajastimen) aloitus
             // tää Interval aiheuttaa ton flickering, setTimeout ei aiheuta.
             // jos sen ajan määrän pystyis tallentaan muuttujaan ja siitä aika jatkuis seuraavalla kierroksella 
             // nii saattais toimia paremmin?
@@ -139,9 +150,12 @@ function startRound (kuinkaMonta, kierros) {
 }
 
 //Näyttää annetut pisteet ja palauttaa pisteet että se tallennetaan
-function pisteet(kierros) {
-    score += 30 * kierros
-    if (score < 99999) {
+function pisteet(score) {
+    if (score <= 0) {
+        score = 0
+        let naytascore = "00000"
+        scoreDisplay.textContent = `SCORE: ${naytascore}`
+    } else if(score < 99999) {
         let naytascore = ("000" + score).slice(-5)
         scoreDisplay.textContent = `SCORE: ${naytascore}`
     } else {
@@ -165,6 +179,8 @@ function gameOver () {
     buttonsDeactivate();
     const gameOverScreen = document.getElementById("gameOver")
     gameOverScreen.style.display = 'flex'
+    let userScore = document.getElementById('displayUserScore')
+    userScore.textContent = `SCORE: ${naytascore}`
 
 }
 
@@ -172,26 +188,23 @@ function gameOver () {
 const timerBar = document.querySelector(".timerAnimoitu");
 const fulltimerBar = document.querySelector(".timerProgress");
 
-let ajastin = function timerStart() {
+function timerStart() {
     const kierrosAika = 15; // täysi aika
-    let kuluvaAika = kierrosAika; // sekuntit alkaa täydestä ajasta
-    
-    let countDown = setInterval(function() {
+    kuluvaAika = kierrosAika; // sekuntit alkaa täydestä ajasta
+    oneSecond = 100 / kierrosAika // kuinka paljon progress baria vähennetään sekuntissa
+    // Aika alkakoon!
+    countDown = setInterval(function() {
         kuluvaAika--; //  vähentyy
-        let progressWidth = kuluvaAika / kierrosAika * 100; // laskee ja kertoo prosenteiksi progress bar-widthiin
-
-        // timerin kulkiessa:
-        if (kuluvaAika != 0) {
-            timerBar.style.width = progressWidth + "%"; // muuttaa leveyden sekuntien mukaan
-        if (playerNumbers.length === numbers.length) { // tarkistaa onko oikein ???? kysymysmerkki en muistanu tarkasti mikä tän idea oli
-            clearInterval(); // tää kans aiheuttaa tota flickeröintii jos painallus menee vääärin
-        }
-        } else { // muuten tulee game over (ja tää ei toimi)
+        if (kuluvaAika <= 0) {
             timerBar.style.width = "0%";
-            gameOver;
+            gameOver();
+            clearInterval(countDown);
+        } else {
+            timerBar.style.width = oneSecond * kuluvaAika + "%"; // muuttaa leveyden sekuntien mukaan
         }
     }, 1000); // 1000 = 1 s
 }
+
 
 // Määritellään muuttujia
 const colorScreen = document.getElementById("colorChangingBox");
@@ -211,15 +224,7 @@ const colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple']
 let win = true;
 let done = true;
 let gameIsOn = false
-
-/*function intervalTesti () {}
-    setInterval(function(){
-        console.log("moi")
-        return;
-    }, 2000)
-
-let se = intervalTesti();
-setTimeout(function() {
-    console.log(se);
-    clearInterval(se);
-}, 10000) */
+let countDown;
+let kuluvaAika;
+let progressWidth;
+let oneSecond;
