@@ -1,4 +1,4 @@
-# Kapteeni Possu
+# Kapteeni Possu on valmiina lentoon!
 
 ## Tietoa pelistä
 Kapteeni Possu on selaimessa pelattava väri- ja muistipeli.
@@ -33,7 +33,7 @@ Sivustolla on myös /about.html sivu, jolla kerrotaan suunnilleen samat asiat, k
 Metropolia syksyn 2026 opiskelijat Elias L, Elias S, Elias T ja Asla
 
 **Työnjako**
-JavaScript: Elias L  
-Leaderboard ja serveritoiminto/backend: 
-Asetukset ja musiikki: Elias T
-Graafinen suunnittelu: Asla
+- JavaScript: Elias L, Elias S, Elias T, Asla
+- Leaderboard ja serveritoiminto/backend: Elias S
+- Asetukset ja musiikki: Elias T
+- Graafinen suunnittelu: Asla

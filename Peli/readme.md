@@ -1,1 +1,0 @@
-Possukapteeni on valmiina lentoon
