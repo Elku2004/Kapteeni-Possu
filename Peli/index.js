@@ -2,10 +2,14 @@ let painallus = document.querySelector("#possukuva");
 let tallennus = localStorage.getItem("määrä");
 let numero = tallennus;
 
+// indexBiisi soi vain etusivulla
+const etusivu = window.location.pathname.endsWith("index.html");
 //taustamusa
-window.addEventListener("pointerdown", function(){
-    indexBiisi();
-},{once: true});
+if (etusivu) {
+    window.addEventListener("pointerdown", function () {
+        indexBiisi();
+    }, { once: true });
+}
 
 
 if (numero !== "Null" ) {
