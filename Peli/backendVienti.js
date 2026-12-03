@@ -4,7 +4,7 @@ submitpainike.addEventListener("click", async function() {
     const Nimi = document.querySelector("#nameInputSpot").value;
     const Pisteet = score;
 
-    const response = await fetch("/game", {
+    const response = await fetch("http://127.0.0.1:3000/game", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -14,7 +14,9 @@ submitpainike.addEventListener("click", async function() {
             score: Pisteet
         })
     });
-    const data = await response.json();
-    console.log(data);
-
+  
+console.log("Status:", response.status);    
+const vastaus = await response.text();
+console.log("Flaskin vastaus:", vastaus);
 });
+
