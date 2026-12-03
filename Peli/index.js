@@ -2,6 +2,12 @@ let painallus = document.querySelector("#possukuva");
 let tallennus = localStorage.getItem("määrä");
 let numero = tallennus;
 
+//taustamusa
+window.addEventListener("pointerdown", function(){
+    indexBiisi();
+},{once: true});
+
+
 if (numero !== "Null" ) {
     numero = Number(tallennus);
 } 
