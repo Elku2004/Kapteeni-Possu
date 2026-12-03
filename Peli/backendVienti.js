@@ -1,6 +1,7 @@
 const submitpainike = document.querySelector("#submitUserScore");
 
-submitpainike.addEventListener("click", async function() {
+submitpainike.addEventListener("click", async function(evt) {
+    evt.preventDefault();
     const Nimi = document.querySelector("#nameInputSpot").value;
     const Pisteet = score;
 
@@ -15,8 +16,7 @@ submitpainike.addEventListener("click", async function() {
         })
     });
   
-console.log("Status:", response.status);    
 const vastaus = await response.text();
-console.log("Flaskin vastaus:", vastaus);
+
 });
 
