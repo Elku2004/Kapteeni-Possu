@@ -17,22 +17,22 @@ function randomNumero() {
 function naytaVari(num) {
     switch (num) {
         case 1:
-            colorScreen.style.backgroundColor = 'red'
+            colorScreen.style.backgroundColor = '#DB2626'
             break;
         case 2:
-            colorScreen.style.backgroundColor = 'orange'
+            colorScreen.style.backgroundColor = '#E88425'
             break;
         case 3:
-            colorScreen.style.backgroundColor = 'yellow'
+            colorScreen.style.backgroundColor = '#EDD93F'
             break;
         case 4:
-            colorScreen.style.backgroundColor = 'green'
+            colorScreen.style.backgroundColor = '#68BF41'
             break;
         case 5:
-            colorScreen.style.backgroundColor = 'blue'
+            colorScreen.style.backgroundColor = '#4695B8'
             break;
         case 6:
-            colorScreen.style.backgroundColor = 'purple'
+            colorScreen.style.backgroundColor = '#543F9E'
             break;
     }
 }
@@ -219,7 +219,7 @@ let score = 0;
 let scoreDisplay = document.getElementById("score");
 const numbers = []; 
 const playerNumbers = [];
-const colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple']
+const colors = ['#DB2626', '#E88425', '#EDD93F', '#68BF41', '#4695B8', '#543F9E']
 // pitää lisätä kutsu timerille koska poistin sen et voin pullaa ja unohin miten  se tehään ok
 let win = true;
 let done = true;

@@ -1,5 +1,52 @@
+/* FONTIT */
+
+.silkscreen-regular {
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.silkscreen-bold {
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.vt323-regular {
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.dotgothic16-regular {
+  font-family: "DotGothic16", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+.geist-pixel {
+  font-family: "Geist Pixel", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "ELSH" 0;
+}
+
+.micro-5-regular {
+  font-family: "Micro 5", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/*--------------------------------------------------------*/
+
+
+
 h1 {
     font-size: 100px;
+    font-family: "DotGothic16";
 }
 
 body {
@@ -8,6 +55,12 @@ body {
     background-color: #97c4ec;
     margin: 0;
     padding: 0;
+    font-family: "VT323";
+}
+
+button {
+    font-family: "VT323";
+    font-size:20px;
 }
 
 #taustaPeite {
@@ -33,11 +86,13 @@ body {
     height: 20rem;
     background-color: white;
     margin: 2rem;
-    border: 1rem;
-    border: solid;
-    border-color: black;
+    box-shadow: 0 0.5rem #4b698276;
     justify-content: center;
     align-items: center;
+    background-image: url("img/possu\ reflection.png");
+    background-repeat: no-repeat;
+    background-size: 120%;
+    background-position: top;
 }
 
 #gameOver {
@@ -70,8 +125,12 @@ body {
 
 #gameRounds {
     font-size: 6rem;
-    color: white;
+    color: #d0e6f3;
+    text-shadow: 0 0.5rem 0.05rem #19191988;
 }
+
+
+/* ------- VÄRINAPPULAT --------*/
 
 #colorButtons {
     display: grid;
@@ -89,27 +148,27 @@ body {
 }
 
 #gameButtonOne{
-    background-color: red;
+    background-color: #DB2626;
 }
 
 #gameButtonTwo{
-    background-color: orange;
+    background-color: #E88425;
 }
 
 #gameButtonThree{
-    background-color: yellow;
+    background-color: #EDD93F;
 }
 
 #gameButtonFour{
-    background-color: green;
+    background-color: #68BF41;
 }
 
 #gameButtonFive{
-    background-color: blue;
+    background-color: #4695B8;
 }
 
 #gameButtonSix{
-    background-color: purple;
+    background-color: #543F9E;
 }
 
 
@@ -128,14 +187,16 @@ div#peliohje h1 {
 }
 
 #score {
-    background-color: white;
+    background-color: #f0f8f9;
     padding: 1rem;
     border: solid;
+    box-shadow: 0 0.5rem #4b698271;
     font-size: 2rem;
+    font-family: "Silkscreen";
 }
 
-/* yläpalkki */
 
+/* -------- YLÄPALKKI --------- */
 
 a {
     text-decoration: none;
@@ -143,8 +204,12 @@ a {
 .ylapalkki {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
-    background-color: rgb(94, 94, 94);
-    color: aliceblue;
+    background-color:#97c4ec;
+    border-style: none none solid;
+    border-color: #4b698285;
+    border-width: 2wh;
+    color: #d0e6f3;
+    text-shadow: 0.1rem 0.1rem 0.2rem #4b6982;
     justify-content: center;
     align-items: center;
     text-align: center;
@@ -166,7 +231,7 @@ a {
 }
 li:hover {
     size: 100%;
-    background-color: gray;
+    background-color: #d0e6f34a;
     border-radius: 10px;
 }
 li {
@@ -178,15 +243,14 @@ ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
-    font-family: 'Times New Roman', Times, serif;
     font-size: 30px;
-    background-color: rgb(40, 40, 40);
-    border-radius: 5px;
+    background-color: #4b6982;
+    border-radius: 0.5rem;
     color: aliceblue;
     text-decoration: none;
 }
 a:visited {
-    color: aliceblue;
+    color: #d0e6f3;
 }
 .burgerinput:hover ~ .burgerlist {
     display: flex;
@@ -213,7 +277,7 @@ a:visited {
     display: flex;
     margin: 15px;
     padding: auto;
-    border-radius: 20px;
+    border-radius: 0.5rem;
     justify-content: left;
     align-items: left;
 }
@@ -224,7 +288,7 @@ a:visited {
     align-items: right;
     justify-content: right;
     padding: 30px;
-    background-color: rgb(94, 94, 94);
+    /*kuvan taustaväri tarpeeton*/
     border-radius: 0;
 
 }
@@ -258,13 +322,15 @@ a:visited {
     width: 100%; /* sama kuin #colorChangingBox */
     height: 40px;
     background-color: rgb(214, 213, 213);
-    border-radius: 10px;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 0.5rem #4b698271;
 }
 
 .timerAnimoitu {
     position:absolute;
     height: 100%;
     width: 100%;
-    background-color:rgb(251, 90, 116);
-    border-radius: 10px;
+    background-color:#ff92be;
+    border-radius: 0.5rem;
 }
