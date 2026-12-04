@@ -37,14 +37,21 @@ function naytaVari(num) {
     }
 }
 
-const gameButtonOne = document.getElementById("gameButtonOne")
-const gameButtonTwo = document.getElementById("gameButtonTwo")
-const gameButtonThree = document.getElementById("gameButtonThree")
-const gameButtonFour = document.getElementById("gameButtonFour")
-const gameButtonFive = document.getElementById("gameButtonFive")
-const gameButtonSix = document.getElementById("gameButtonSix")
-const gameButtons = [gameButtonOne, gameButtonTwo, gameButtonThree, gameButtonFour, gameButtonFive, gameButtonSix]
 const keybindings = lataa();
+const gameButtonOne = document.getElementById("gameButtonOne")
+gameButtonOne.textContent = keybindings[0]
+const gameButtonTwo = document.getElementById("gameButtonTwo")
+gameButtonTwo.textContent = keybindings[1]
+const gameButtonThree = document.getElementById("gameButtonThree")
+gameButtonThree.textContent = keybindings[2]
+const gameButtonFour = document.getElementById("gameButtonFour")
+gameButtonFour.textContent = keybindings[3]
+const gameButtonFive = document.getElementById("gameButtonFive")
+gameButtonFive.textContent = keybindings[4]
+const gameButtonSix = document.getElementById("gameButtonSix")
+gameButtonSix.textContent = keybindings[5]
+const gameButtons = [gameButtonOne, gameButtonTwo, gameButtonThree, gameButtonFour, gameButtonFive, gameButtonSix]
+
 
 //Kun painetaan
 function keyPressed(e) {
@@ -160,11 +167,8 @@ function pisteet(score) {
     }
 }
 
-//Aloittaa pelin ja muuttaa gameIsOn todeksi, kun peli käynnistetään
+//Aloittaa pelin ja ottaa painikkeet pois käytöstä ettei pelaaja häiritse värien muuttumista
 function startGame(kuinkaMonta, kierros, aika) {
-    if (gameIsOn === false) {
-        gameIsOn = true
-    }
     buttonsDeactivate();
     startRound(kuinkaMonta, kierros, aika);
 }
@@ -218,10 +222,10 @@ const numbers = [];
 const playerNumbers = [];
 //Värit, painikkeet + keskimmäinen ruutu
 const colors = ['#DB2626', '#E88425', '#EDD93F', '#68BF41', '#4695B8', '#543F9E']
-let win = true;
-let done = true;
-let gameIsOn = false
+
+//Ajastimen muuttujia
 let countDown;
 let kuluvaAika;
 let progressWidth;
 let oneSecond;
+
