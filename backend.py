@@ -1,10 +1,18 @@
 import json
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS #cors auttaa selainta kommunokoimaan mikäli flaski ja live server toimii eri porteissa
 # requetilla koitan vastaanottaa tietoja ja jsonify:lla koitan palauttaa js:lle json muodossa datan 
 
 app = Flask(__name__)
 CORS(app)
+
+@app.route('/')
+def game():
+    return send_from_directory('Peli', 'game.html')
+
+@app.route('/<path:filename>')
+def static_files(filename):
+    return send_from_directory('Peli', filename)
 
 #funktiota hyödynnetään alahaalla pisteiden järjestykseen. 
 def hae_pisteet(pelaaja):
