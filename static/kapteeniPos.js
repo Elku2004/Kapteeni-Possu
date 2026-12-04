@@ -6,6 +6,7 @@ kuva.addEventListener ("click", function(){
     isoRoh();
 });
 
+// musiikki
 window.addEventListener("pointerdown", function(){
   outoBiisi();
 },{once: true});
@@ -14,27 +15,10 @@ function randomNumero() {
     return parseInt(Math.floor(Math.random() * 6 + 1));
 }
 
+
+const colors = lataaVarit(); // palauttaa listan väreistä
 function naytaVari(num) {
-    switch (num) {
-        case 1:
-            colorScreen.style.backgroundColor = '#DB2626'
-            break;
-        case 2:
-            colorScreen.style.backgroundColor = '#E88425'
-            break;
-        case 3:
-            colorScreen.style.backgroundColor = '#EDD93F'
-            break;
-        case 4:
-            colorScreen.style.backgroundColor = '#68BF41'
-            break;
-        case 5:
-            colorScreen.style.backgroundColor = '#4695B8'
-            break;
-        case 6:
-            colorScreen.style.backgroundColor = '#543F9E'
-            break;
-    }
+    colorScreen.style.backgroundColor = colors[num-1];
 }
 
 const keybindings = lataa();
@@ -52,6 +36,9 @@ const gameButtonSix = document.getElementById("gameButtonSix")
 gameButtonSix.textContent = keybindings[5]
 const gameButtons = [gameButtonOne, gameButtonTwo, gameButtonThree, gameButtonFour, gameButtonFive, gameButtonSix]
 
+gameButtons.forEach(function (btn, i) {
+    btn.style.backgroundColor = colors[i];
+});
 
 //Kun painetaan
 function keyPressed(e) {
@@ -68,7 +55,7 @@ function keyLetGo(e) {
     if (keybindings.includes(e.key)) {
         colorScreen.style.backgroundColor = 'black';
         let pressedKey = keybindings.indexOf(e.key);
-        gameButtons[pressedKey].style.backgroundColor = '';
+        gameButtons[pressedKey].style.backgroundColor = colors[pressedKey]; // 
         if (numbers[varikierros] === pressedKey + 1) {
             varikierros += 1;
             score += 30 * kierros
@@ -233,7 +220,7 @@ let scoreDisplay = document.getElementById("score");
 const numbers = []; 
 const playerNumbers = [];
 //Värit, painikkeet + keskimmäinen ruutu
-const colors = ['#DB2626', '#E88425', '#EDD93F', '#68BF41', '#4695B8', '#543F9E']
+//const colors = ['#DB2626', '#E88425', '#EDD93F', '#68BF41', '#4695B8', '#543F9E'];
 let gameIsOn = false;
 //Ajastimen muuttujia
 let countDown;
