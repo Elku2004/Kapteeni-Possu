@@ -360,3 +360,22 @@ ul {
     font-size: 15px;
 }
 
+/* Leaderboard */
+
+#top20 {
+    border: solid #4b698285;
+    background-color: #97c4ec;
+    width: 25rem;
+    text-align: center;
+    border-collapse: collapse;
+    size: 10rem;
+}
+
+th {
+    font-size: 23px;
+    border: solid #4b698285;
+}
+
+td{
+    font-size: 20px;
+}

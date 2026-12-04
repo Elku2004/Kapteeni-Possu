@@ -159,6 +159,8 @@ function pisteet(score) {
         score = 0
         let naytascore = "00000"
         return naytascore;
+    } else if (score < 10) {
+        let naytascore = ("0000" + score)
     } else if(score < 99999) {
         let naytascore = ("000" + score).slice(-5)
         return naytascore;
