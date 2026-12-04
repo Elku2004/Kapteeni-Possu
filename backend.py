@@ -48,7 +48,21 @@ def leaderboard():
         leaderboard.sort(key=hae_pisteet, reverse=True)
         top20 = leaderboard[:20]
         del top20[20:]
-        return jsonify(top20)
+        with open("leaderboard.json", "w") as file:
+            json.dump(top20, file, indent=4)
+            return jsonify(top20)
+
+@app.route("/game", methods=["GET"])
+def poistaLista():
+    with open("leaderboard.json", "r") as file:
+        leaderboard = json.load(file)
+        top20 = leaderboard[:20]
+    with open("leaderboard.json", "w") as file:
+        json.dump(top20, file, indent=4)
+        return
+
+
+
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='0.0.0.0', port=3000)

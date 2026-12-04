@@ -26,3 +26,7 @@ submitpainike.addEventListener("click", async function(evt) {
     }
 });
 
+async function poistaYlimaaraiset() {
+    const vastaus = await fetch("/game");
+};
+poistaYlimaaraiset();
