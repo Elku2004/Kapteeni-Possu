@@ -26,9 +26,13 @@ painallus.addEventListener("click", () => {
     
 
 
-if (numero >= 50) {
+if (numero >= 1000) {
     document.querySelector("#klikkausmaara").innerHTML =
         "<p id='klikkausmaara1'>" + numero + "</p>";
+}
+
+if (numero >= 1000) {
+    document.querySelector("#possukuva").src = 'img/iso possu gold.png'
 }
 
 });
