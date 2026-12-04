@@ -65,13 +65,13 @@ function keyLetGo(e) {
         if (numbers[varikierros] === pressedKey + 1) {
             varikierros += 1;
             score += 30 * kierros
-            score = pisteet(kierros);
-            playerNumbers.push(pressedKey + 1)
+            scoreDisplay.textContent = `SCORE: ${pisteet(score)}`
+            playerNumbers.push(pressedKey + 1);
         } else {
             kuluvaAika--;
             timerBar.style.width = oneSecond * kuluvaAika + "%";
             score -= 5
-            pisteet(score) 
+            scoreDisplay.textContent = `SCORE: ${pisteet(score)}`
             roh();
             if (kuluvaAika == 0) { //Peli ohi
                 timerBar.style.width = "0%";
@@ -134,10 +134,7 @@ function startRound (kuinkaMonta, kierros) {
             colorScreen.style.backgroundColor = 'black'
             colorScreenText.textContent = ''
             clearInterval(pelaaPeli);
-            timerStart();// kutsutaan timerin(ajastimen) aloitus
-            // tää Interval aiheuttaa ton flickering, setTimeout ei aiheuta.
-            // jos sen ajan määrän pystyis tallentaan muuttujaan ja siitä aika jatkuis seuraavalla kierroksella 
-            // nii saattais toimia paremmin?
+            timerStart();
             return;
         }
         num = randomNumero();
@@ -154,14 +151,13 @@ function pisteet(score) {
     if (score <= 0) {
         score = 0
         let naytascore = "00000"
-        scoreDisplay.textContent = `SCORE: ${naytascore}`
+        return naytascore;
     } else if(score < 99999) {
         let naytascore = ("000" + score).slice(-5)
-        scoreDisplay.textContent = `SCORE: ${naytascore}`
+        return naytascore;
     } else {
-        scoreDisplay.textContent = `SCORE: ${score}` 
+        return score
     }
-    return score;
 }
 
 //Aloittaa pelin ja muuttaa gameIsOn todeksi, kun peli käynnistetään
@@ -180,7 +176,7 @@ function gameOver () {
     const gameOverScreen = document.getElementById("gameOver")
     gameOverScreen.style.display = 'flex'
     let userScore = document.getElementById('displayUserScore')
-    userScore.textContent = `SCORE: ${naytascore}`
+    userScore.textContent = `SCORE: ${pisteet(score)}`
 
 }
 
@@ -217,10 +213,11 @@ let kuinkaMonta = 3;
 let aika = 1000;
 let score = 0;
 let scoreDisplay = document.getElementById("score");
+//Hyödynnetään voittoehdon tarkistamisessa
 const numbers = []; 
 const playerNumbers = [];
+//Värit, painikkeet + keskimmäinen ruutu
 const colors = ['#DB2626', '#E88425', '#EDD93F', '#68BF41', '#4695B8', '#543F9E']
-// pitää lisätä kutsu timerille koska poistin sen et voin pullaa ja unohin miten  se tehään ok
 let win = true;
 let done = true;
 let gameIsOn = false
