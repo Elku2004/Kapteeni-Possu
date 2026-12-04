@@ -47,6 +47,7 @@ def leaderboard():
         leaderboard = json.load(file)
         leaderboard.sort(key=hae_pisteet, reverse=True)
         top20 = leaderboard[:20]
+        del top20[20:]
         return jsonify(top20)
 
 if __name__ == '__main__':
