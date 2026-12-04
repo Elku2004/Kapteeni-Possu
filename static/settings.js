@@ -4,21 +4,33 @@ kuva.addEventListener ("click", function(){
     isoRoh();
 });
 
-// asetetaan nappien värit
-const napinVarit = [
-    "#DB2626",
-    "#E88425", 
-    "#EDD93F", 
-    "#68BF41", 
-    "#4695B8", 
-    "#543F9E"  
-];
+// asetetaan nappien ja värivalitsimien värit >>
+
+// funktio palauttaa listan väreistä
+let napinVarit = lataaVarit();
+
 const napit = document.querySelectorAll('.keybindings button');
-napit.forEach((nappi, i) => {
-    nappi.style.backgroundColor = napinVarit[i];
+const valitsimet = document.querySelectorAll('#variValitsimet input[type="color"]');
+
+function paivitaVarit(varit) {
+  napit.forEach(function(nappi, i){
+    nappi.style.backgroundColor = varit[i]; // keybindings -buttonien värit
+  });
+  valitsimet.forEach(function(valitsin, i){
+    valitsin.value = varit[i]; // värivalitsimien värit
+  });
+}
+
+paivitaVarit(napinVarit);
+
+// kuunnellaan värivalitsimia ja päivitetään värit
+valitsimet.forEach(function(valitsin, i) {
+  valitsin.addEventListener("input", function(){
+    napinVarit[i] = valitsin.value;
+    napit[i].style.backgroundColor = valitsin.value;
+    tallennaVarit(napinVarit); // tallentaa päivitetyn listan localstorageen
+  });
 });
-
-
 
 let biisi = null;
 
