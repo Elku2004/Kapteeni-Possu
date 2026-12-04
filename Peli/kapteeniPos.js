@@ -112,7 +112,7 @@ function buttonsDeactivate () {
 function enterKeyEvent (e) {
     if (e.key === "Enter")
         if (gameIsOn === false) {
-            startGame(kuinkaMonta, kierros, aika)
+            null
         } else if(playerNumbers.length == numbers.length) {
             console.log("Kierros ohi!")
             clearInterval(countDown);
@@ -206,6 +206,16 @@ function timerStart() {
 }
 
 
+const playButton = document.getElementById('PelaaPeli')
+playButton.addEventListener('click', (e) => {
+    gameIsOn = true
+    beforeGameBox.style.display = 'none'
+    startGame(kuinkaMonta, kierros, aika);
+
+})
+
+const beforeGameBox = document.getElementById('beforeGame')
+
 // Määritellään muuttujia
 const colorScreen = document.getElementById("colorChangingBox");
 const colorScreenText = document.getElementById("gameRounds")
@@ -222,7 +232,7 @@ const numbers = [];
 const playerNumbers = [];
 //Värit, painikkeet + keskimmäinen ruutu
 const colors = ['#DB2626', '#E88425', '#EDD93F', '#68BF41', '#4695B8', '#543F9E']
-
+let gameIsOn = false;
 //Ajastimen muuttujia
 let countDown;
 let kuluvaAika;
