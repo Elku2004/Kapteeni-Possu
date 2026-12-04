@@ -4,6 +4,21 @@ kuva.addEventListener ("click", function(){
     isoRoh();
 });
 
+// asetetaan nappien värit
+const napinVarit = [
+    "#DB2626",
+    "#E88425", 
+    "#EDD93F", 
+    "#68BF41", 
+    "#4695B8", 
+    "#543F9E"  
+];
+const napit = document.querySelectorAll('.keybindings button');
+napit.forEach((nappi, i) => {
+    nappi.style.backgroundColor = napinVarit[i];
+});
+
+
 
 let biisi = null;
 

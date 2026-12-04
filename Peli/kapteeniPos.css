@@ -370,14 +370,15 @@ ul {
 }
 
 .keybindings button {
-    font-size: 20px;
-    margin: 5px
+    font-size: 30px;
+    margin: 5px;
+    padding: 10px;
 }
 
-.reset button,
-.mainmenu button {
+.reset button {
     margin-top: 10px;
-    font-size: 15px;
+    font-size: 25px;
+
 }
 
 /* Leaderboard */
