@@ -33,6 +33,11 @@ h1 {
     font-family: "DotGothic16";
 }
 
+p {
+    color:#354450;
+    font-size: 24px;
+}
+
 body {
     background-image: url("img/pilvet.png");
     background-size:30%;
@@ -180,6 +185,7 @@ div#peliohje p {
 
 div#peliohje h1 {
     font-size: 35px;
+    color:#354450;
 }
 
 #score {
@@ -208,6 +214,7 @@ a:hover {
     text-decoration: wavy;
     color: inherit;
 }
+
 .ylapalkki {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -221,14 +228,16 @@ a:hover {
     align-items: center;
     text-align: center;
 }
+
 #otsikko1 {
     align-items: center;
     justify-content: center;
     flex-direction: column;
     padding: 0;
-    font-size: 45px;
+    font-size: 40px;
     text-align: center;
 }
+
 .burgerlist {
     display: none;
     position: absolute;
@@ -236,16 +245,19 @@ a:hover {
     margin: 0%;
     border-radius: 10px;
 }
+
 li:hover {
     size: 100%;
     background-color: #d0e6f34a;
     border-radius: 10px;
 }
+
 li {
     padding: 1rem;
     text-align: center;
      transition: 0.2s;
 }
+
 ul {
     list-style-type: none;
     margin: 0;
@@ -295,8 +307,8 @@ ul {
     padding: 30px;
     /*kuvan taustaväri tarpeeton*/
     border-radius: 0;
-
 }
+
 #kuvapainike {
     background: transparent;
     border: none;
@@ -360,6 +372,7 @@ ul {
     font-size: 15px;
 }
 
+<<<<<<< HEAD
 /* Leaderboard */
 
 #top20 {
@@ -378,4 +391,16 @@ th {
 
 td{
     font-size: 20px;
+=======
+/* leaderboard*/
+
+ol li {
+    color:#354450;
+    font-size: 20px;
+}
+
+#leaderboardtitle {
+    color:#4b6982;
+    
+>>>>>>> 753aac65f78020124d9ef9420f7518b86ea17061
 }
