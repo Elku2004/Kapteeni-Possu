@@ -20,7 +20,7 @@ function tallennaVarit(variLista){
     localStorage.setItem("värit", JSON.stringify(variLista));
 }
 
-function resetBoxColors() {
+function nollaaVarit() {
     localStorage.removeItem("värit");
     return [...oletusVarit];
 }

@@ -32,6 +32,16 @@ valitsimet.forEach(function(valitsin, i) {
   });
 });
 
+// reset
+document.querySelector(".resetColors button").addEventListener("click", function(){
+  napinVarit = nollaaVarit(); // poistaa localStorage -tallennuksen ja palauttaa oletusvärit
+  paivitaVarit(napinVarit);
+});
+
+
+
+
+// äänet >>
 let biisi = null;
 
 // taustamusa
@@ -94,7 +104,7 @@ keys.forEach(function (button, i){
   });
 });
 
-document.querySelector(".reset").addEventListener("click", function(){
+document.querySelector(".resetKeys").addEventListener("click", function(){
   
   nappaimet = nollaa(); // poistaa localStorage -talletuksen, palauttaa oletusnäppäimet
 
