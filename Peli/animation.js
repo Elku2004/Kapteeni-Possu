@@ -9,11 +9,13 @@ function animoi(){
 
 setInterval(animoi,50);
 
-const logokuva = document.getElementById("possukuva");
-logokuva.addEventListener("click", function(){
-    logokuva.src = "img/iso possu vink.png";
-    
-    setTimeout(function(){
-        logokuva.src = "img/iso possu.png";
-    }, 200);
-});
+let klikkaukset = localStorage.getItem("määrä");
+if (klikkaukset < 1000){
+    const logokuva = document.getElementById("possukuva");
+    logokuva.addEventListener("click", function(){
+        logokuva.src = "img/iso possu vink.png";    
+        setTimeout(function(){
+            logokuva.src = "img/iso possu.png";
+        }, 200);
+    });
+}
