@@ -9,13 +9,21 @@ function animoi(){
 
 setInterval(animoi,50);
 
-let klikkaukset = localStorage.getItem("määrä");
-if (klikkaukset < 1000){
-    const logokuva = document.getElementById("possukuva");
-    logokuva.addEventListener("click", function(){
-        logokuva.src = "img/iso possu vink.png";    
-        setTimeout(function(){
-            logokuva.src = "img/iso possu.png";
-        }, 200);
+
+/* kultainen possu */
+const logokuva = document.getElementById("possukuva");
+
+if (Number(localStorage.getItem("määrä")) >= 1000) {
+    logokuva.src = "img/iso possu gold.png";
+} else {
+    logokuva.addEventListener("click", function () {
+        if (Number(localStorage.getItem("määrä")) < 1000) {
+            logokuva.src = "img/iso possu vink.png";
+            setTimeout(function () {
+                if (Number(localStorage.getItem("määrä")) < 1000) {
+                    logokuva.src = "img/iso possu.png";
+                }
+            }, 200);
+        }
     });
 }
