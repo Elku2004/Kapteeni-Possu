@@ -372,7 +372,6 @@ ul {
     font-size: 15px;
 }
 
-<<<<<<< HEAD
 /* Leaderboard */
 
 #top20 {
@@ -391,16 +390,4 @@ th {
 
 td{
     font-size: 20px;
-=======
-/* leaderboard*/
-
-ol li {
-    color:#354450;
-    font-size: 20px;
-}
-
-#leaderboardtitle {
-    color:#4b6982;
-    
->>>>>>> 753aac65f78020124d9ef9420f7518b86ea17061
 }
