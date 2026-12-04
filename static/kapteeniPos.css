@@ -363,8 +363,9 @@ ul {
 /* settings */
 .slider,
 .keybindings,
-.reset,
-.mainmenu {
+.resetKeys,
+.nappienVarit,
+.resetColors {
     margin-top: 10px;
     text-align: center;
 }
@@ -375,10 +376,19 @@ ul {
     padding: 10px;
 }
 
-.reset button {
+.nappienVarit input[type="color"] {
+    margin: 5px;
+    width: 30px;
+    height: 30px;
+    padding: 0px;
+    background-color: black;
+    border: none;
+}
+
+.resetKeys button,
+.resetColors button {
     margin-top: 10px;
     font-size: 25px;
-
 }
 
 /* Leaderboard */
