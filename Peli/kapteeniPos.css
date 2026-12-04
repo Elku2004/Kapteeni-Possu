@@ -24,22 +24,6 @@
   font-style: normal;
 }
 
-
-.geist-pixel {
-  font-family: "Geist Pixel", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-  font-variation-settings:
-    "ELSH" 0;
-}
-
-.micro-5-regular {
-  font-family: "Micro 5", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
 /*--------------------------------------------------------*/
 
 
@@ -333,4 +317,24 @@ a:visited {
     width: 100%;
     background-color:#ff92be;
     border-radius: 0.5rem;
+}
+
+/* settings */
+.slider,
+.keybindings,
+.reset,
+.mainmenu {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.keybindings button {
+    font-size: 20px;
+    margin: 5px
+}
+
+.reset button,
+.mainmenu button {
+    margin-top: 10px;
+    font-size: 15px;
 }
