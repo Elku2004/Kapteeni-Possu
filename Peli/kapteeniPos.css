@@ -93,6 +93,20 @@ button {
     justify-content: space-evenly;
 }
 
+/* Ennen peliä */
+#beforeGame {
+    position: fixed;
+    border: solid;
+    min-width: 5rem;
+    width: 30%;
+    aspect-ratio: 1 / 1;
+    background-color: white;
+    flex-direction: column;
+    justify-content: baseline;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
 #nameInputSpot{
     height: 10%;
     width: 80%;
@@ -338,3 +352,4 @@ a:visited {
     margin-top: 10px;
     font-size: 15px;
 }
+
