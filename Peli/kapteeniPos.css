@@ -217,7 +217,7 @@ a:hover {
 
 .ylapalkki {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     background-color:#97c4ec;
     border-style: none none solid;
     border-color: #4b698285;
@@ -298,14 +298,15 @@ ul {
     justify-content: left;
     align-items: left;
 }
+
 #possukuva {
-    display: grid;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
     width: 100px;
     height: 100px;
-    align-items: right;
-    justify-content: right;
-    padding: 30px;
-    /*kuvan taustaväri tarpeeton*/
+    margin: 20px 0;
+    padding: 0;
     border-radius: 0;
 }
 
@@ -317,26 +318,32 @@ ul {
 
 
 /* possulogo painallusten määrä ja värin vaihto*/
+#klikkausmaara,
+#klikkausmaara1 {
+    display: none;
+    grid-column: 3;
+    grid-row: 1;          /* Forces the counter onto row 1 instead of dropping below */
+    justify-self: start;
+    transform: translateX(75px); /* Moves the counter 75px to the right of the pig's center */
+    margin: 0;
+    padding: 0;
+    font-size: 30px;
+    white-space: nowrap;
+    margin: 0 0 0 40px; 
+}
+
 #klikkausmaara {
     color: aliceblue;
-    padding: 0px;
-    align-items: center;
-    justify-self: left;
-    font-size: 30px;
-    display: none;
 }
+
 #klikkausmaara1 {
     color: rgb(213, 173, 11);
-    padding: 0px;
-    align-items: center;
-    justify-self: left;
-    font-size: 30px;
 }
 
-#possukuva:hover + #klikkausmaara {
+#possukuva:hover + #klikkausmaara,
+#possukuva:hover + #klikkausmaara1 {
     display: block;
 }
-
 
 /* TIMER */
 .timerProgress {
