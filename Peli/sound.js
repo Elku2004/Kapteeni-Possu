@@ -47,8 +47,5 @@ function vauhtiBiisi(){
     playSound("sounds/leaderb.mp3", true);
 }
 
-function indexBiisi(){
-    playSound("sounds/index.mp3", true);
-}
 
 
