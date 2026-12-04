@@ -7,7 +7,7 @@ submitpainike.addEventListener("click", async function(evt) {
     const Nimi = document.querySelector("#nameInputSpot").value; /* otetaan muuttujaan käyttäjän syöttämä nimi*/
     const Pisteet = score; /* otetaan piste muuttuja toiseen muuttujaan*/
 
-    const response = await fetch("http://127.0.0.1:3000/game", {
+    const response = await fetch("/game", {
         /* Viedään flaskille muuttujien arvot json muodossa. Flaskin funktio tallentaa ne erilliseen json tiedostoon*/
         method: "POST",
         headers: {

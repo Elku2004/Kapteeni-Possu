@@ -1,7 +1,7 @@
 const top20 = document.querySelector("#top20"); /* Haetaan div top20*/
 async function haeLeaderboard() {
     top20.innerHTML = ""; /* Tyhjennetään top20 sisältö, ettei vanhoja tietoja jää sinne muhimaan*/
-    const response = await fetch("http://127.0.0.1:3000/leaderboard"); /* Tässä käynnistetään flaskin funktio, joka hakee top 20 parasta pelaajaa */
+    const response = await fetch("/leaderboard"); /* Tässä käynnistetään flaskin funktio, joka hakee top 20 parasta pelaajaa */
     const pelaajat = await response.json(); /* Promisesta muodostetaan json tietoa*/
     const lista = document.createElement("ol"); /* luodaan järjestettylista johon myöhemmin lisätään pelaajan scoret */
 
