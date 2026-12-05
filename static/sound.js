@@ -47,10 +47,9 @@ function semitonesToRate(semitones) {
     return Math.pow(2, semitones/12);
 }
 
-// kaksi oktaavia mollinuotteja
-const notes = ["-12","-10","-9","-7","-5","-4","-2",
-              "0","2","3","5","7","8","10","12"];
-let currentStep = 7; 
+// oktaavi mollinuotteja
+const notes = ["0","2","3","5","7","8","10","12"];
+let currentStep = 0; 
 
 function isoRoh(){
 
@@ -67,7 +66,12 @@ function isoRoh(){
     }
 
     const nuotti = notes[currentStep];
-    playSound("sounds/isoröh.mp3", false, semitonesToRate(nuotti), loadSfxVolume());
+
+    if (localStorage.getItem("määrä") >= 999)
+        playSound("sounds/kulta.mp3", false, 1, loadSfxVolume());
+    else {
+        playSound("sounds/isoröh.mp3", false, semitonesToRate(nuotti), loadSfxVolume());
+    }
 }
 
 function outoBiisi(){
@@ -85,6 +89,4 @@ function tarinaBiisi(){
 function vauhtiBiisi(){
     playSound("sounds/leaderb.mp3", true);
 }
-
-
 
