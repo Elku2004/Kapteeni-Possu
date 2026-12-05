@@ -51,20 +51,30 @@ window.addEventListener("pointerdown", function(){
   }
 },{once: true});
 
-// ääniliuku
-const slider = document.querySelector('.slider input[type="range"]');
+// sliderit
+const sliders = document.querySelectorAll('.slider input[type="range"]');
 
-const volTallennus = loadVolume();
+const volTallennus = loadMusicVolume();
 if (volTallennus !== null) {
-  slider.value = volTallennus * 100;
+  sliders[0].value = volTallennus * 100;
 }
 
-slider.addEventListener("input", function () {
-  saveVolume(slider.value); // tallentaa arvon localstorageen
+sliders[0].addEventListener("input", function () {
+  saveMusicVolume(sliders[0].value); // tallentaa arvon localstorageen
   if (biisi) {
-    setVolume(biisi);
+    setMusicVolume(biisi);
   }
 });
+
+const sfxTallennus = loadSfxVolume();
+if (sfxTallennus !== null) {
+  sliders[1].value = sfxTallennus * 100;
+}
+sliders[1].addEventListener("input", function(){
+  saveSfxVolume(sliders[1].value);
+});
+
+
 
 // quearySelectorAll palauttaa NodeList
 const keys = document.querySelectorAll(".keybindings button");

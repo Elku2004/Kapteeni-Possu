@@ -1,34 +1,73 @@
-function saveVolume(value){
-    localStorage.setItem("volume",value);
+function saveMusicVolume(value){
+    localStorage.setItem("musicVolume",value);
 }
 
-function loadVolume() {
-    const vol = localStorage.getItem("volume");
+function loadMusicVolume() {
+    const vol = localStorage.getItem("musicVolume");
     if (vol === null){
         return 1;
     }
     return vol / 100.;
 }
 
-function setVolume(biisi){
-    biisi.volume = loadVolume();
+function setMusicVolume(biisi){
+    biisi.volume = loadMusicVolume();
+}
+
+function saveSfxVolume(value) {
+    localStorage.setItem("sfxVolume", value);
+}
+
+function loadSfxVolume() {
+    const vol = localStorage.getItem("sfxVolume");
+    if (vol === null) {
+        return 1;
+    }
+    return vol / 100;
 }
 
 
-function playSound(src, loop = false){
+function playSound(src, loop = false, rate = 1, volume = loadMusicVolume()){
     const audio = new Audio(src);
     audio.currentTime = 0;
     audio.loop=loop;
-    audio.volume = loadVolume();
+    audio.volume = volume;
+    audio.preservesPitch = false;
+    audio.playbackRate = rate;
     audio.play();
     return audio;
 }
 function roh(){
-    playSound("sounds/röh.mp3");
+    playSound("sounds/röh.mp3", false, 1, loadSfxVolume());
 }
 
+// muuttaa intervallin playback-nopeudeksi
+// kiitos pure data -foorumi
+function semitonesToRate(semitones) {
+    return Math.pow(2, semitones/12);
+}
+
+// kaksi oktaavia mollinuotteja
+const notes = ["-12","-10","-9","-7","-5","-4","-2",
+              "0","2","3","5","7","8","10","12"];
+let currentStep = 7; 
+
 function isoRoh(){
-    playSound("sounds/isoröh.mp3");
+
+    const suunta = Math.random() < 0.5 ? -1 : 1; // joko -1 tai 1 
+    const intervalli = Math.random() < 0.5 ? 1 : 2; // joko 1 tai 2
+
+    currentStep += suunta * intervalli;
+    // rajataan alue välille 0...14
+    if (currentStep < 0){
+        currentStep = 1;
+    }
+    if (currentStep >= notes.length){
+        currentStep = notes.length - 2;
+    }
+
+    const nuotti = notes[currentStep];
+    playSound("sounds/isoröh.mp3", false, semitonesToRate(nuotti), loadSfxVolume());
 }
 
 function outoBiisi(){
