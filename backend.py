@@ -37,7 +37,7 @@ def save_score():
     leaderboard.append(pisteet)
 # heitetään päivitetty lista takaisin
     with open("leaderboard.json", "w") as file:
-            json.dump(leaderboard, file, indent=4)
+        json.dump(leaderboard, file, indent=4)
 
 # tässä leaderboard metodilla get vie top 20 parasta pistettä yhdistettynä nimeen. Avataan json tiedosto ja järjestetään pisteiden mukaan ja palautetaan
 # listasta 20 ensimmäistä tulosta sillä ne on jo isoimmasta pienimpään. Eli fetch koittaa hakea. Funktio täällä käynnistyy ja palauttaa top 20
@@ -48,7 +48,23 @@ def leaderboard():
         leaderboard.sort(key=hae_pisteet, reverse=True)
         top20 = leaderboard[:20]
         del top20[20:]
+        with open("leaderboard.json", "w") as file:
+            json.dump(top20, file, indent=4)
+
         return jsonify(top20)
+
+@app.route("/game", methods=["GET"])
+def poistalista():  
+    with open("leaderboard.json", "r") as file:
+            leaderboard = json.load(file)
+            leaderboard.sort(key=hae_pisteet, reverse=True)
+            top20 = leaderboard[:20]
+            del top20[20:]
+            with open("leaderboard.json", "w") as file:
+                json.dump(top20, file, indent=4)
+    
+            return jsonify(top20)
+
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='0.0.0.0', port=3000)
