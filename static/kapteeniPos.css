@@ -31,6 +31,13 @@
 h1 {
     font-size: 100px;
     font-family: "DotGothic16";
+    text-shadow: 0 0.2rem 0rem #4b6982;
+}
+
+h2 {
+    font-size: 30px;
+    color:#354450;
+    text-shadow: 0 0.1rem 0rem #4b6982;
 }
 
 p {
@@ -50,6 +57,12 @@ body {
 button {
     font-family: "VT323";
     font-size:20px;
+    color:#354450;
+    background-color:#97c4ec;
+    border-style: solid;
+    border-width: 0.1rem;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
 }
 
 #taustaPeite {
@@ -87,9 +100,10 @@ button {
 
 #gameOver {
     position: fixed;
-    border: solid;
     min-width: 5rem;
     width: 30%;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.3rem #4b698271;
     aspect-ratio: 1 / 1;
     background-color: #f0f8f9;
     display: none;
@@ -97,9 +111,16 @@ button {
     justify-content: baseline;
     align-items: center;
     justify-content: space-evenly;
+    text-align: center;
 }
 
-/* Ennen peliä */
+#gameOver h2 {
+    color:#354450;
+    font-size: 250%;
+    text-align: center;
+}
+
+/* ----------- Ennen peliä ------------ */
 #beforeGame {
     position: fixed;
     min-width: 5rem;
@@ -109,6 +130,11 @@ button {
     justify-content: baseline;
     align-items: center;
     justify-content: space-evenly;
+}
+
+a {
+    text-decoration: none;
+    color:#d0e6f3
 }
 
 #nameInputSpot{
@@ -174,6 +200,8 @@ button {
 }
 
 
+/*--------- PELIOHJEET --------------*/
+
 div#peliohje {
     text-align:center;
     margin-left: 5%;
@@ -181,13 +209,13 @@ div#peliohje {
 }
 
 div#peliohje p {
-    font-size: 16px;
+    font-size: 20px;
     color:#4b6982;
 }
 
 div#peliohje h1 {
-    font-size: 35px;
-    color:#354450;
+    font-size: 40px;
+    color:#4695B8;
 }
 
 div#peliohje h2 {
@@ -238,7 +266,7 @@ div#peliohje a:hover {
     border-color: #4b698285;
     border-width: 2wh;
     color: #d0e6f3;
-    text-shadow: 0.1rem 0.1rem 0.2rem #4b6982;
+    text-shadow: 0 0.2rem 0rem #4b6982;
     justify-content: center;
     align-items: center;
     text-align: center;
@@ -280,7 +308,8 @@ ul {
     font-size: 30px;
     background-color: #4b6982;
     border-radius: 0.5rem;
-    color: aliceblue;
+    color: #d0e6f3;
+    text-shadow: 0 0.1rem 0 #19191988;
     text-decoration: none;
 }
 
@@ -320,9 +349,8 @@ ul {
     justify-self: start;
     width: 100px;
     height: 100px;
-    margin: 20px 0;
+    margin: 10px 0;
     padding: 0;
-    border-radius: 0;
 }
 
 #kuvapainike {
@@ -356,7 +384,7 @@ ul {
     display: block;
 }
 
-/* TIMER */
+/* ------------ TIMER --------------- */
 .timerProgress {
     position: relative;
     width: 100%; /* sama kuin #colorChangingBox */
@@ -375,7 +403,7 @@ ul {
     border-radius: 0.5rem;
 }
 
-/* settings */
+/* ---------- settings ---------------- */
 .slider,
 .keybindings,
 .resetKeys,
@@ -389,6 +417,8 @@ ul {
     font-size: 30px;
     margin: 5px;
     padding: 10px;
+    color:#d0e6f3;
+    text-shadow: 0 0.1rem 0rem #19191988;
 }
 
 .nappienVarit input[type="color"] {
@@ -406,7 +436,7 @@ ul {
     font-size: 25px;
 }
 
-/* Leaderboard */
+/* ------------- Leaderboard ----------------- */
 
 #top20 {
     border: solid #4b698285;
@@ -432,7 +462,7 @@ td{
 
 #scoreotsikko {
     color:#4b6982;
-    text-shadow: 0 0.25rem 0.05rem #19191988;
+    text-shadow: 0 0.25rem 0rem #19191988;
 }
 
 #scoretaulukko {
