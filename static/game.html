@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="fi">
     <head>
         <title>Kapteeni-Possu</title>
-        <meta charset="UTF-8" />
+        <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Kapteeni Possu - värimuistipeli 🐽">
+        <meta property="og:image" content="https://kapteeni-possu.onrender.com/img/iso_possu.png">
         <link rel="stylesheet" href="kapteeniPos.css">
         <link rel="icon" href="img/possufavi.png">
         <script src="sound.js" defer></script>
@@ -20,8 +22,11 @@
         <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
 
     </head>
-    <body id="gameBody">
-        <header class="ylapalkki">
+    <body>
+    <div id="taustaPeite">
+        <div id="opacityhider">
+        </div>
+    <header class="ylapalkki">
             <div class="navtausta">
                 <nav class="nav">
                 <input type="checkbox" id="burgertoggle" class="burgerinput">
@@ -32,48 +37,48 @@
                     <a id="leaderboard" href="leaderboard.html"><li>Tulostaulu</li></a>
                     <a href="settings.html"><li>Asetukset</li></a>
                 </ul>
-            </nav>
-    </div>
-    <a><h1 id="otsikko1">Kapteeni-Possu</h1></a>
-    <img src="img/iso possu.png" alt="logo possun naamasta" id="possukuva">
-    <p id="klikkausmaara"></p>
-
-        </header>
-        <div id="taustaPeite">
-            <div id="gameMain">
-               <box id="colorChangingBox"><p id="gameRounds"></p></box>
-
-                <!-- TIMER -->
-                <box class="timerProgress">
-                    <box class="timerAnimoitu"></box>
-                </box>
-                <!-- TIMER LOPPUU -->
-                <box id="beforeGame">
-                    <ul>
-                        <li id="PelaaPeli" class="menuButton">Pelaa</li>
-                        <a href="about.html" class="menuButton"><li>Ohjeet</li></a>
-                        <a href="leaderboard.html" class="menuButton"><li>Tulostaulu</li></a>
-                        <a href="settings.html" class="menuButton"><li>Asetukset</li></a>
-                    </ul>
-                </box>
-                <!--Game over ruutu, piilossa normaalisti-->
-                <box id="gameOver">
-                    <h2>PELI OHI</h2>
-                    <input id="nameInputSpot" maxlength="20" placeholder="Nimi (tai jätä tyhjäksi, jotta et tallenna)">
-                    <p id="displayUserScore">PISTEET: 00000</p>
-                    <button type="button" id="submitUserScore" class="menuButton">Tallenna ja palaa</button>
-               </box>
-                
-                <div id="colorButtons"> 
-                    <button class="gameButton" id="gameButtonOne">Väri 1</button>
-                    <button class="gameButton" id="gameButtonTwo">Väri 2</button>
-                    <button class="gameButton" id="gameButtonThree">Väri 3</button>
-                    <button class="gameButton" id="gameButtonFour">Väri 4</button>
-                    <button class="gameButton" id="gameButtonFive">Väri 5</button>
-                    <button class="gameButton" id="gameButtonSix">Väri 6</button>
-                </div>
-            <p id="score">PISTEET: 00000</p>
+                </nav>
             </div>
+        <a><h1 id="otsikko1">Kapteeni-Possu</h1></a>
+        <img src="img/iso_possu.png" alt="logo possun naamasta" id="possukuva">
+        <p id="klikkausmaara"></p>
+    </header>
+
+    <div id="gameBody">
+        <div id="gameMain">
+            <div id="colorChangingBox"><p id="gameRounds"></p></div>
+
+            <!-- TIMER -->
+            <div class="timerProgress">
+                <div class="timerAnimoitu"></div>
+            </div>
+            <!-- TIMER LOPPUU -->
+            <div id="beforeGame">
+                <ul>
+                    <li id="PelaaPeli" class="menuButton">Pelaa</li>
+                    <a href="about.html" class="menuButton"><li>Ohjeet</li></a>
+                    <a href="leaderboard.html" class="menuButton"><li>Tulostaulu</li></a>
+                    <a href="settings.html" class="menuButton"><li>Asetukset</li></a>
+                </ul>
+            </div>
+            <!--Game over ruutu, piilossa normaalisti-->
+            <div id="gameOver">
+                <h2>PELI OHI</h2>
+                <input id="nameInputSpot" maxlength="20" placeholder="Nimi (tai jätä tyhjäksi, jotta et tallenna)">
+                <p id="displayUserScore">PISTEET: 00000</p>
+                <button type="button" id="submitUserScore" class="menuButton">Tallenna ja palaa</button>
+            </div>
+            
+            <div id="colorButtons"> 
+                <button class="gameButton" id="gameButtonOne">Väri 1</button>
+                <button class="gameButton" id="gameButtonTwo">Väri 2</button>
+                <button class="gameButton" id="gameButtonThree">Väri 3</button>
+                <button class="gameButton" id="gameButtonFour">Väri 4</button>
+                <button class="gameButton" id="gameButtonFive">Väri 5</button>
+                <button class="gameButton" id="gameButtonSix">Väri 6</button>
+            </div>
+        <p id="score">PISTEET: 00000</p>
+        </div>
         </div>
     </body>
 </html>

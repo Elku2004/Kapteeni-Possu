@@ -161,6 +161,7 @@ function gameOver () {
     buttonsDeactivate();
     const gameOverScreen = document.getElementById("gameOver")
     gameOverScreen.style.display = 'flex'
+    windowBlur.style.display = 'flex';
     let userScore = document.getElementById('displayUserScore')
     userScore.textContent = `PISTEET: ${pisteet(score)}`
 }
@@ -186,13 +187,14 @@ function timerStart() {
     }, 1000); // 1000 = 1 s
 }
 
+const windowBlur = document.getElementById('opacityhider');
 
 const playButton = document.getElementById('PelaaPeli')
 playButton.addEventListener('click', (e) => {
     gameIsOn = true
     beforeGameBox.style.display = 'none'
+    windowBlur.style.display = 'none';
     startGame(aika);
-
 })
 
 const beforeGameBox = document.getElementById('beforeGame')
@@ -219,4 +221,3 @@ let countDown;
 let kuluvaAika;
 let progressWidth;
 let oneSecond;
-

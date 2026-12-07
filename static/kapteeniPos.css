@@ -35,9 +35,10 @@ h1 {
 }
 
 h2 {
-    font-size: 30px;
-    color:#354450;
-    text-shadow: 0 0.1rem 0rem #4b6982;
+    font-family: "DotGothic16";
+    font-size: px;
+    color:#4695B8;
+    text-shadow: 0 0.1rem 0rem #354450;
 }
 
 p {
@@ -62,7 +63,13 @@ button {
     border-style: solid;
     border-width: 0.1rem;
     border-radius: 0.5rem;
-    padding: 0.5rem;
+    width: auto;
+    min-height: auto;
+}
+
+button#submitUserScore {
+    min-height: 2rem;
+    margin: 1rem;
 }
 
 #taustaPeite {
@@ -72,9 +79,20 @@ button {
     margin-left: 10rem;
     margin-right: 10rem;
     background-color: #d0e6f3;
-    min-height: 50rem;
+    min-height: 100vh;
     min-width: 50%;
     height: 100%;
+    border-style: none solid;
+    border-width: 0.2rem;
+    border-color:#4b698264;
+}
+
+#opacityhider {
+    background-color: #3544508e;
+    backdrop-filter: blur(4px);
+    height:100vh;
+    width:100vw;
+    position:fixed;
 }
 
 #gameMain {
@@ -92,7 +110,7 @@ button {
     box-shadow: 0 0.5rem #4b698276;
     justify-content: center;
     align-items: center;
-    background-image: url("img/possu\ reflection.png");
+    background-image: url("img/possu_reflection.png");
     background-repeat:inherit;
     background-size: 120%;
     background-position:center
@@ -122,6 +140,7 @@ button {
 
 /* ----------- Ennen peliä ------------ */
 #beforeGame {
+    margin: 10% 0%;
     position: fixed;
     min-width: 5rem;
     width: 50%;
@@ -173,6 +192,10 @@ a {
     height: 15vh;
     width: 15vw;
     background-color: gray;
+    font-size: 50px;
+    font-family: "Silkscreen";
+    text-shadow: 0.2rem 0.2rem 0rem #4b6982b7;
+    color:#d0e6f3;
 }
 
 #gameButtonOne{
@@ -211,15 +234,17 @@ div#peliohje {
 div#peliohje p {
     font-size: 20px;
     color:#4b6982;
+    padding: 0 2rem;
 }
 
 div#peliohje h1 {
     font-size: 40px;
     color:#4695B8;
+    text-shadow: 0 0.18rem 0rem #4b6982;
 }
 
 div#peliohje h2 {
-    color:#354450;
+    color:#4695B8;
 }
 
 div#peliohje a {
@@ -254,17 +279,17 @@ div#peliohje a:hover {
 }
 
 .ylapalkki a:hover {
-    text-decoration: wavy;
     color: inherit;
 }
 
 .ylapalkki {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 2fr 1fr;
+    margin: 0;
+    overflow: auto;
+    width: 100vw;
     background-color:#97c4ec;
-    border-style: none none solid;
-    border-color: #4b698285;
-    border-width: 2wh;
+    box-shadow: 0 0.3rem #4b698271;
     color: #d0e6f3;
     text-shadow: 0 0.2rem 0rem #4b6982;
     justify-content: center;
@@ -274,7 +299,7 @@ div#peliohje a:hover {
 
 #otsikko1 {
     align-items: center;
-    justify-content: center;
+    justify-content: none;
     flex-direction: column;
     padding: 0;
     font-size: 40px;
@@ -286,13 +311,13 @@ div#peliohje a:hover {
     position: absolute;
     justify-content: left;
     margin: 0%;
-    border-radius: 10px;
+    border-radius: 0.5rem;
 }
 
 li:hover {
     size: 100%;
     background-color: #d0e6f34a;
-    border-radius: 10px;
+    border-radius: 0.5rem;
 }
 
 li {
@@ -319,38 +344,38 @@ ul {
     font-style: normal;
     justify-content: center;
 }
+
 .burgerinput:checked ~ .burgerlist {
     display: block;
     font-style: normal;
 }
+
 .burgerlabel {
     cursor: pointer;
     display: flex;
     flex-direction: column;
     font-size:  24px;
-    padding: 10px;
+    padding: 0 0 0 10px;
     text-align: left;
 }
+
 #burgertoggle {
     display: none;
 }
+
 .navtausta {
     display: flex;
-    margin: 15px;
-    padding: auto;
-    border-radius: 0.5rem;
-    justify-content: left;
-    align-items: left;
+    margin: 3rem;
 }
 
 #possukuva {
     grid-column: 3;
     grid-row: 1;
-    justify-self: start;
+    justify-self: end;
     width: 100px;
     height: 100px;
-    margin: 10px 0;
-    padding: 0;
+    margin: 0 3rem 0 0;
+    padding: 0 20px 0 0;
 }
 
 #kuvapainike {
@@ -366,9 +391,9 @@ ul {
     grid-column: 3;
     grid-row: 1;
     justify-self: start;
-    margin: 0 0 0 115px;
+    margin: 0 115px 0 0;
     padding: 0;
-    font-size: 30px;
+    font-size: 36px;
     white-space: nowrap;
     color: #f0f8f9;
 }
@@ -377,7 +402,7 @@ ul {
     color: rgb(213, 173, 11);
     margin: 0;
     padding: 0;
-    font-size: 30px;
+    font-size: 36px;
 }
 
 #possukuva:hover + #klikkausmaara {
