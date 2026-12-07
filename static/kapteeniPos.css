@@ -60,6 +60,7 @@ button {
     margin-right: 10rem;
     background-color: #d0e6f3;
     min-height: 50rem;
+    min-width: 50%;
     height: 100%;
 }
 
@@ -90,7 +91,7 @@ button {
     min-width: 5rem;
     width: 30%;
     aspect-ratio: 1 / 1;
-    background-color: hsl(187, 43%, 96%);
+    background-color: #f0f8f9;
     display: none;
     flex-direction: column;
     justify-content: baseline;
@@ -181,11 +182,25 @@ div#peliohje {
 
 div#peliohje p {
     font-size: 16px;
+    color:#4b6982;
 }
 
 div#peliohje h1 {
     font-size: 35px;
     color:#354450;
+}
+
+div#peliohje h2 {
+    color:#354450;
+}
+
+div#peliohje a {
+    text-decoration: none;
+    color:#4695B8
+}
+
+div#peliohje a:hover {
+    text-decoration: underline wavy 0.08rem;
 }
 
 #score {
@@ -200,17 +215,17 @@ div#peliohje h1 {
 
 /* -------- YLÄPALKKI --------- */
 
-a {
+.ylapalkki a {
     text-decoration: none;
     color: inherit;
 }
 
-a:visited {
+.ylapalkki a:visited {
     text-decoration: none;
     color: inherit;
 }
 
-a:hover {
+.ylapalkki a:hover {
     text-decoration: wavy;
     color: inherit;
 }
@@ -327,7 +342,7 @@ ul {
     padding: 0;
     font-size: 30px;
     white-space: nowrap;
-    color: aliceblue;
+    color: #f0f8f9;
 }
 
 #klikkausmaara1 {
@@ -409,4 +424,17 @@ th {
 
 td{
     font-size: 20px;
+}
+
+#top20 > p {
+    color:#354450
+}
+
+#scoreotsikko {
+    color:#4b6982;
+    text-shadow: 0 0.25rem 0.05rem #19191988;
+}
+
+#scoretaulukko {
+    color:#354450
 }
