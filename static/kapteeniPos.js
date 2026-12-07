@@ -65,7 +65,7 @@ function keyLetGo(e) {
         if (numbers[varikierros] === pressedKey + 1) {
             varikierros += 1;
             score += 30 * kierros
-            scoreDisplay.textContent = `SCORE: ${pisteet(score)}`
+            scoreDisplay.textContent = `PISTEET: ${pisteet(score)}`
             playerNumbers.push(pressedKey + 1);
             //Jos kaikki on oikein, aloittaa uuden kierroksen
             if(playerNumbers.length == numbers.length) {
@@ -82,7 +82,7 @@ function keyLetGo(e) {
             kuluvaAika--;
             timerBar.style.width = oneSecond * kuluvaAika + "%";
             score -= 5
-            scoreDisplay.textContent = `SCORE: ${pisteet(score)}`
+            scoreDisplay.textContent = `PISTEET: ${pisteet(score)}`
             roh();
             if (kuluvaAika == 0) { //Hävisit
                 timerBar.style.width = "0%";
@@ -160,7 +160,7 @@ function gameOver () {
     const gameOverScreen = document.getElementById("gameOver")
     gameOverScreen.style.display = 'flex'
     let userScore = document.getElementById('displayUserScore')
-    userScore.textContent = `SCORE: ${pisteet(score)}`
+    userScore.textContent = `PISTEET: ${pisteet(score)}`
 }
 
 //timer tässä
