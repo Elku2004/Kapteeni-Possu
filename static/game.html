@@ -9,15 +9,15 @@
         <script src="sound.js" defer></script>
         <script src="animation.js" defer></script>
         <script src="keybindings.js" defer></script>
+        <script src="color.js" defer></script>
         <script src="kapteeniPos.js" defer></script>
         <script src="index.js" defer></script> 
         <script src="backendVienti.js" defer></script>
-        
 
         <!-- FONTIT -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Geist+Pixel&family=Handjet:wght,ELSH@300,2&family=Micro+5&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
 
     </head>
     <body id="gameBody">
@@ -34,7 +34,7 @@
                 </ul>
             </nav>
     </div>
-    <a href="index.html"><h1 id="otsikko1">Kapteeni-Possu</h1></a>
+    <a><h1 id="otsikko1">Kapteeni-Possu</h1></a>
     <img src="img/iso possu.png" alt="logo possun naamasta" id="possukuva">
     <p id="klikkausmaara"></p>
 
@@ -51,20 +51,20 @@
                 <box id="beforeGame">
                     <ul>
                         <li id="PelaaPeli" class="menuButton">Pelaa</li>
-                        <li class="menuButton">Ohjeet</li>
-                        <li class="menuButton">Leaderboard</li>
-                        <li class="menuButton">Asetukset</li>
+                        <a href="about.html" class="menuButton"><li>Ohjeet</li></a>
+                        <a href="leaderboard.html" class="menuButton"><li>Leaderboard</li></a>
+                        <a href="settings.html" class="menuButton"><li>Asetukset</li></a>
                     </ul>
                 </box>
-               <!--Game over ruutu, piilossa normaalisti-->
-               <box id="gameOver">
+                <!--Game over ruutu, piilossa normaalisti-->
+                <box id="gameOver">
                     <h2>GAME OVER</h2>
-                    <input id="nameInputSpot" placeholder="Name">
+                    <input id="nameInputSpot" placeholder="Name (or leave empty to not save)">
                     <p id="displayUserScore">SCORE: 00000</p>
-                    <button type="button" id="submitUserScore" class="menuButton">Submit</button>
+                    <button type="button" id="submitUserScore" class="menuButton">Submit & Return</button>
                </box>
                 
-                <div id="colorButtons">
+                <div id="colorButtons"> 
                     <button class="gameButton" id="gameButtonOne">Väri 1</button>
                     <button class="gameButton" id="gameButtonTwo">Väri 2</button>
                     <button class="gameButton" id="gameButtonThree">Väri 3</button>

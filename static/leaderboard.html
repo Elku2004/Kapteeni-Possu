@@ -9,11 +9,14 @@
         <script src="sound.js" defer></script>
         <script src="animation.js" defer></script>
         <script src="leaderboard.js" defer></script>
-        <script src="kapteenips.js" defer></script>
+        <script src="kapteeniPos.js" defer></script>
         <script src="index.js" defer></script> 
         <script src="backendTuonti.js" defer></script> 
 
-
+        <!--- FONTIT --->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
     </head>
     <body id="gameBody">
         <header class="ylapalkki">
@@ -30,17 +33,20 @@
     </ul>
     </nav>
     </div>
-    <h1 id="otsikko1">Kapteeni-Possu</h1>
+    <a href="game.html"><h1 id="otsikko1">Kapteeni-Possu</h1></a>
     <img src="img/iso possu.png" alt="logo possun naamasta" id="possukuva">
     <p id="klikkausmaara"></p>
 </header>
         <div id="taustaPeite">
             <div id="gameMain">
-                <h1>Leaderboard</h1>
-                 <div id="top20"></div>
+                <h1 id="scoreotsikko">Top 20</h1>
+                <table id="top20"> 
+                    <tr>
+                        <th id="scoretaulukko">Name</th>
+                        <th id="scoretaulukko">Score</th>
+                    </tr>
+                </table>
             </div>
         </div>
-
-
     </body>
 </html>

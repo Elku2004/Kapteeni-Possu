@@ -8,8 +8,14 @@
     <script src="sound.js" defer></script>
     <script src="animation.js" defer></script>
     <script src="keybindings.js" defer></script>
+    <script src="color.js" defer></script>
     <script src="settings.js" defer></script>
     <script src="index.js" defer></script> 
+
+     <!--- FONTIT --->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
 
 </head>
 <body id="gameBody">
@@ -27,16 +33,19 @@
     </ul>
     </nav>
     </div>
-    <h1 id="otsikko1">Kapteeni-Possu</h1>
+    <a href="game.html"><h1 id="otsikko1">Kapteeni-Possu</h1></a>
     <img src="img/iso possu.png" alt="logo possun naamasta" id="possukuva">
     <p id="klikkausmaara"></p>
 </header>
     <div id="taustaPeite">
         <div id="gameMain">
             <div class="slider">
-                <p>Äänenvoimakkuus:</p>
+                <p>Musiikki:</p>
                 <input type="range" min="0" max="100" value="100">
             </div>
+            <div class="slider">
+                <p>Efektit:</p>
+                <input type="range" min="0" max="100" value="100">
 
             <div class="keybindings">
                 <p>Näppäimet:</p>
@@ -48,14 +57,25 @@
                 <button type="button"></button>
             </div>
 
-            <div class="reset">
+            <div class="resetKeys">
                 <button type="button">Tyhjennä</button>
             </div>
 
-            <div class="mainmenu">
-                <button type="button" onclick="location.href='index.html'">Päävalikkoon</button>
+            <div class="nappienVarit" id="variValitsimet">
+            <p>Värit:</p>
+                <input type="color">
+                <input type="color">
+                <input type="color"><br>
+                <input type="color">
+                <input type="color">
+                <input type="color">
             </div>
-        </div>
-  </div> 
+
+            <div class="resetColors">
+                <button type="button">Tyhjennä</button>
+            </div>
+
+        </div> 
+    </div>
 </body>
 </html>

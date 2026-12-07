@@ -8,11 +8,11 @@ CORS(app)
 
 @app.route('/')
 def game():
-    return send_from_directory('Peli', 'game.html')
+    return send_from_directory('static', 'game.html')
 
 @app.route('/<path:filename>')
 def static_files(filename):
-    return send_from_directory('Peli', filename)
+    return send_from_directory('static', filename)
 
 #funktiota hyödynnetään alahaalla pisteiden järjestykseen. 
 def hae_pisteet(pelaaja):
@@ -48,23 +48,7 @@ def leaderboard():
         leaderboard.sort(key=hae_pisteet, reverse=True)
         top20 = leaderboard[:20]
         del top20[20:]
-        with open("leaderboard.json", "w") as file:
-            json.dump(top20, file, indent=4)
-
         return jsonify(top20)
-
-@app.route("/game", methods=["GET"])
-def poistalista():  
-    with open("leaderboard.json", "r") as file:
-            leaderboard = json.load(file)
-            leaderboard.sort(key=hae_pisteet, reverse=True)
-            top20 = leaderboard[:20]
-            del top20[20:]
-            with open("leaderboard.json", "w") as file:
-                json.dump(top20, file, indent=4)
-    
-            return jsonify(top20)
-
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='0.0.0.0', port=3000)

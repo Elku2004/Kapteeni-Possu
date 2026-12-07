@@ -33,6 +33,11 @@ h1 {
     font-family: "DotGothic16";
 }
 
+p {
+    color:#354450;
+    font-size: 24px;
+}
+
 body {
     background-image: url("img/pilvet.png");
     background-size:30%;
@@ -53,8 +58,9 @@ button {
     align-items: center;
     margin-left: 10rem;
     margin-right: 10rem;
-    background-color: gainsboro;
+    background-color: #d0e6f3;
     min-height: 50rem;
+    min-width: 50%;
     height: 100%;
 }
 
@@ -74,9 +80,9 @@ button {
     justify-content: center;
     align-items: center;
     background-image: url("img/possu\ reflection.png");
-    background-repeat: no-repeat;
+    background-repeat:inherit;
     background-size: 120%;
-    background-position: top;
+    background-position:center
 }
 
 #gameOver {
@@ -85,7 +91,7 @@ button {
     min-width: 5rem;
     width: 30%;
     aspect-ratio: 1 / 1;
-    background-color: white;
+    background-color: #f0f8f9;
     display: none;
     flex-direction: column;
     justify-content: baseline;
@@ -96,11 +102,9 @@ button {
 /* Ennen peliä */
 #beforeGame {
     position: fixed;
-    border: solid;
     min-width: 5rem;
-    width: 30%;
+    width: 50%;
     aspect-ratio: 1 / 1;
-    background-color: white;
     flex-direction: column;
     justify-content: baseline;
     align-items: center;
@@ -178,10 +182,25 @@ div#peliohje {
 
 div#peliohje p {
     font-size: 16px;
+    color:#4b6982;
 }
 
 div#peliohje h1 {
     font-size: 35px;
+    color:#354450;
+}
+
+div#peliohje h2 {
+    color:#354450;
+}
+
+div#peliohje a {
+    text-decoration: none;
+    color:#4695B8
+}
+
+div#peliohje a:hover {
+    text-decoration: underline wavy 0.08rem;
 }
 
 #score {
@@ -196,12 +215,24 @@ div#peliohje h1 {
 
 /* -------- YLÄPALKKI --------- */
 
-a {
+.ylapalkki a {
     text-decoration: none;
+    color: inherit;
 }
+
+.ylapalkki a:visited {
+    text-decoration: none;
+    color: inherit;
+}
+
+.ylapalkki a:hover {
+    text-decoration: wavy;
+    color: inherit;
+}
+
 .ylapalkki {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     background-color:#97c4ec;
     border-style: none none solid;
     border-color: #4b698285;
@@ -212,14 +243,16 @@ a {
     align-items: center;
     text-align: center;
 }
+
 #otsikko1 {
     align-items: center;
     justify-content: center;
     flex-direction: column;
     padding: 0;
-    font-size: 45px;
+    font-size: 40px;
     text-align: center;
 }
+
 .burgerlist {
     display: none;
     position: absolute;
@@ -227,16 +260,19 @@ a {
     margin: 0%;
     border-radius: 10px;
 }
+
 li:hover {
     size: 100%;
     background-color: #d0e6f34a;
     border-radius: 10px;
 }
+
 li {
     padding: 1rem;
     text-align: center;
      transition: 0.2s;
 }
+
 ul {
     list-style-type: none;
     margin: 0;
@@ -247,9 +283,7 @@ ul {
     color: aliceblue;
     text-decoration: none;
 }
-a:visited {
-    color: #d0e6f3;
-}
+
 .burgerinput:hover ~ .burgerlist {
     display: flex;
     flex-direction: column;
@@ -279,17 +313,18 @@ a:visited {
     justify-content: left;
     align-items: left;
 }
+
 #possukuva {
-    display: grid;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
     width: 100px;
     height: 100px;
-    align-items: right;
-    justify-content: right;
-    padding: 30px;
-    /*kuvan taustaväri tarpeeton*/
+    margin: 20px 0;
+    padding: 0;
     border-radius: 0;
-
 }
+
 #kuvapainike {
     background: transparent;
     border: none;
@@ -297,22 +332,29 @@ a:visited {
 }
 
 
-/* possulogo painallusten määrä ja värin vaihto*/
+/* possulogo painallusten määrä ja värin vaihto */
 #klikkausmaara {
-    color: aliceblue;
-    padding: 0px;
-    align-items: center;
-    justify-self: left;
+    display: none;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    margin: 0 0 0 115px;
+    padding: 0;
     font-size: 30px;
+    white-space: nowrap;
+    color: #f0f8f9;
 }
+
 #klikkausmaara1 {
     color: rgb(213, 173, 11);
-    padding: 0px;
-    align-items: center;
-    justify-self: left;
+    margin: 0;
+    padding: 0;
     font-size: 30px;
 }
 
+#possukuva:hover + #klikkausmaara {
+    display: block;
+}
 
 /* TIMER */
 .timerProgress {
@@ -336,20 +378,63 @@ a:visited {
 /* settings */
 .slider,
 .keybindings,
-.reset,
-.mainmenu {
+.resetKeys,
+.nappienVarit,
+.resetColors {
     margin-top: 10px;
     text-align: center;
 }
 
 .keybindings button {
-    font-size: 20px;
-    margin: 5px
+    font-size: 30px;
+    margin: 5px;
+    padding: 10px;
 }
 
-.reset button,
-.mainmenu button {
+.nappienVarit input[type="color"] {
+    margin: 5px;
+    width: 30px;
+    height: 30px;
+    padding: 0px;
+    background-color: black;
+    border: none;
+}
+
+.resetKeys button,
+.resetColors button {
     margin-top: 10px;
-    font-size: 15px;
+    font-size: 25px;
 }
 
+/* Leaderboard */
+
+#top20 {
+    border: solid #4b698285;
+    background-color: #97c4ec;
+    width: 25rem;
+    text-align: center;
+    border-collapse: collapse;
+    size: 10rem;
+}
+
+th {
+    font-size: 23px;
+    border: solid #4b698285;
+}
+
+td{
+    font-size: 20px;
+}
+
+#top20 > p {
+    color:#354450
+}
+
+#scoreotsikko {
+    color:#4b6982;
+    text-shadow: 0 0.25rem 0.05rem #19191988;
+}
+
+#scoretaulukko {
+    color:#354450
+}
