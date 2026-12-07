@@ -73,7 +73,7 @@ function keyLetGo(e) {
                 timerBar.style.width = '100%'
                 kierros += 1
                 aika -= 10
-                startGame(kuinkaMonta, kierros, aika)
+                startGame(aika)
                 clearInterval(countDown);
             }
 
@@ -110,9 +110,11 @@ function buttonsDeactivate () {
 }
 
 //startGame funktion sisällä. kuinkaMonta + kierros on värien määrä joka näytetään.
-function startRound (kuinkaMonta, kierros) {
+function startRound (aika) {
     //Vaihtaa väriä raja-muuttujan arvon mukaan, jotta määrä voi kasvaa kierrosten noustessa
-    kuinkaMonta += kierros
+    if ((kierros + 1) % 2 == 0 & kierros != 1) {
+        kuinkaMonta++;
+    }
     let i = 0;
     //Tekee kierrosten verran värejä, sekunnin välein
     const pelaaPeli = setInterval(function() {
@@ -129,7 +131,7 @@ function startRound (kuinkaMonta, kierros) {
         colorScreenText.textContent = i + 1
         numbers.push(num)
         i++;
-        }, 1000)
+        }, aika)
 }
 
 //Näyttää annetut pisteet ja palauttaa pisteet että se tallennetaan
@@ -149,9 +151,9 @@ function pisteet(score) {
 }
 
 //Aloittaa pelin ja ottaa painikkeet pois käytöstä ettei pelaaja häiritse värien muuttumista
-function startGame(kuinkaMonta, kierros, aika) {
+function startGame(aika) {
     buttonsDeactivate();
-    startRound(kuinkaMonta, kierros, aika);
+    startRound(aika);
 }
 
 //Game Over ilmestyy, kun tätä funktiota kutsutaan
@@ -189,7 +191,7 @@ const playButton = document.getElementById('PelaaPeli')
 playButton.addEventListener('click', (e) => {
     gameIsOn = true
     beforeGameBox.style.display = 'none'
-    startGame(kuinkaMonta, kierros, aika);
+    startGame(aika);
 
 })
 
@@ -202,7 +204,7 @@ colorScreen.style.backgroundColor = 'black'
 let num = 0;
 let kierros = 1;
 let varikierros = 0;
-let kuinkaMonta = 3;
+let kuinkaMonta = 4;
 let aika = 1000;
 let score = 0;
 let scoreDisplay = document.getElementById("score");
