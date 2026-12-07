@@ -42,24 +42,32 @@ gameButtons.forEach(function (btn, i) {
 
 //Kun painetaan
 function keyPressed(e) {
+    //Jos painike kuuluu valitsemiisi painikkeisiin
     if (keybindings.includes(e.key)) {
+        //Mones painike valittiin
         let pressedKey = keybindings.indexOf(e.key);
+        //Vaihdetaan painetun painikkeen väri pois
         gameButtons[pressedKey].style.background = 'black';
+        //Vaihdetaan väriruudun väri vastaamaan valittua väriä
         colorScreen.style.backgroundColor = colors[pressedKey];
     }
 }
 
-//Kun päästää irti
+//Kun päästää irti painikkeesta
 function keyLetGo(e) {
     if (keybindings.includes(e.key)) {
         colorScreen.style.backgroundColor = 'black';
         let pressedKey = keybindings.indexOf(e.key);
-        gameButtons[pressedKey].style.backgroundColor = colors[pressedKey]; // 
+        //palautetaan napin väri
+        gameButtons[pressedKey].style.backgroundColor = colors[pressedKey];
+
+        //Jos painike on oikein; Tarkistaa listasta painetun painikkeen numeron ja generoidun listan arvon
         if (numbers[varikierros] === pressedKey + 1) {
             varikierros += 1;
             score += 30 * kierros
             scoreDisplay.textContent = `SCORE: ${pisteet(score)}`
             playerNumbers.push(pressedKey + 1);
+            //Jos kaikki on oikein, aloittaa uuden kierroksen
             if(playerNumbers.length == numbers.length) {
                 clearInterval(countDown);
                 timerBar.style.width = '100%'
@@ -68,13 +76,15 @@ function keyLetGo(e) {
                 startGame(kuinkaMonta, kierros, aika)
                 clearInterval(countDown);
             }
+
+        //Jos painallus on väärin
         } else {
             kuluvaAika--;
             timerBar.style.width = oneSecond * kuluvaAika + "%";
             score -= 5
             scoreDisplay.textContent = `SCORE: ${pisteet(score)}`
             roh();
-            if (kuluvaAika == 0) { //Peli ohi
+            if (kuluvaAika == 0) { //Hävisit
                 timerBar.style.width = "0%";
                 gameOver();
                 clearInterval(countDown);
