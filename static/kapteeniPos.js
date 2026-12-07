@@ -43,7 +43,6 @@ gameButtons.forEach(function (btn, i) {
 //Kun painetaan
 function keyPressed(e) {
     if (keybindings.includes(e.key)) {
-        console.log(e)
         let pressedKey = keybindings.indexOf(e.key);
         gameButtons[pressedKey].style.background = 'black';
         colorScreen.style.backgroundColor = colors[pressedKey];
@@ -61,6 +60,14 @@ function keyLetGo(e) {
             score += 30 * kierros
             scoreDisplay.textContent = `SCORE: ${pisteet(score)}`
             playerNumbers.push(pressedKey + 1);
+            if(playerNumbers.length == numbers.length) {
+                clearInterval(countDown);
+                timerBar.style.width = '100%'
+                kierros += 1
+                aika -= 10
+                startGame(kuinkaMonta, kierros, aika)
+                clearInterval(countDown);
+            }
         } else {
             kuluvaAika--;
             timerBar.style.width = oneSecond * kuluvaAika + "%";
@@ -92,30 +99,6 @@ function buttonsDeactivate () {
     removeEventListener("keyup", keyLetGo)
 }
 
-/*Enter -painiketta painaessa tarkistaa: 
-    1. Onko peli aloitettu, jos ei aloittaa sen 
-    2. Jos numerot on oikein, jatkaa seuraavalle kierrokselle 
-*/
-function enterKeyEvent (e) {
-    if (e.key === "Enter")
-        if (gameIsOn === false) {
-            null
-        } else if(playerNumbers.length == numbers.length) {
-            console.log("Kierros ohi!")
-            clearInterval(countDown);
-            timerBar.style.width = '100%'
-            kierros += 1
-            aika -= 10
-            startGame(kuinkaMonta, kierros, aika)
-            clearInterval(countDown); // enterin kohdalla ajastin tekee jotain
-            // tää pitää korjata
-        } else {
-            roh()
-        }
-}
-
-addEventListener ("keyup", enterKeyEvent)
-
 //startGame funktion sisällä. kuinkaMonta + kierros on värien määrä joka näytetään.
 function startRound (kuinkaMonta, kierros) {
     //Vaihtaa väriä raja-muuttujan arvon mukaan, jotta määrä voi kasvaa kierrosten noustessa
@@ -136,7 +119,6 @@ function startRound (kuinkaMonta, kierros) {
         colorScreenText.textContent = i + 1
         numbers.push(num)
         i++;
-        console.log(i)
         }, 1000)
 }
 
@@ -164,13 +146,11 @@ function startGame(kuinkaMonta, kierros, aika) {
 
 //Game Over ilmestyy, kun tätä funktiota kutsutaan
 function gameOver () {
-    removeEventListener ("keyup", enterKeyEvent)
     buttonsDeactivate();
     const gameOverScreen = document.getElementById("gameOver")
     gameOverScreen.style.display = 'flex'
     let userScore = document.getElementById('displayUserScore')
     userScore.textContent = `SCORE: ${pisteet(score)}`
-
 }
 
 //timer tässä
