@@ -1,13 +1,14 @@
 const submitpainike = document.querySelector("#submitUserScore"); 
 /* otetaan muuttujaan elementti josta käyttäjä klikkaa lähettääkseen scoreen liittyvän nimen*/
 
-submitpainike.addEventListener("click", async function(evt) {
+submitpainike.addEventListener("click", async function submitScore(evt) {
     evt.preventDefault();
     /* kun käyttäjä klikkaa lähetä niin sivun uudelleen lataus koitetaan estää*/
     const Nimi = document.querySelector("#nameInputSpot").value; /* otetaan muuttujaan käyttäjän syöttämä nimi*/
     const Pisteet = pisteet(score); /* otetaan piste muuttuja toiseen muuttujaan*/
     console.log(Nimi)
     if (Nimi == '') {
+        submitpainike.removeEventListener("click", submitScore)
         window.location.reload()
     } else {
         const response = await fetch("/game", {
@@ -23,6 +24,7 @@ submitpainike.addEventListener("click", async function(evt) {
             
         });
         window.location.reload()
+        submitpainike.removeEventListener("click", submitScore)
     }
 });
 
